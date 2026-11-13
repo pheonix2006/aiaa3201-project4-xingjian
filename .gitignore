@@ -20,3 +20,10 @@ __pycache__/
 *.tar.gz
 .env*
 auth.json
+
+# Shared resource symlinks are files to Git
+/data
+/models
+/envs
+/cache
+/src
