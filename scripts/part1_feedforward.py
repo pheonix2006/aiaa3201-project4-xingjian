@@ -35,6 +35,8 @@ def source_revision(model_root, method):
 
 
 def predict(method, checkpoint, paths, resolution):
+    if method == "da3-base":
+        return predict_da3(checkpoint, paths, resolution)
     model_root = ROOT / "src" / method
     version = source_revision(model_root, method)
     sys.path.insert(0, str(model_root))
@@ -88,6 +90,32 @@ def predict(method, checkpoint, paths, resolution):
     return e, k, depth, confidence, rgb, (width, height), version, forward_seconds
 
 
+def predict_da3(checkpoint, paths, resolution):
+    from depth_anything_3.api import DepthAnything3
+
+    with Image.open(paths[0]) as image:
+        size = image.size
+    model = DepthAnything3.from_pretrained(str(checkpoint), local_files_only=True).eval().cuda()
+    upstream_forward = model.forward
+    forward_seconds = 0.0
+
+    def timed_forward(*args, **kwargs):
+        nonlocal forward_seconds
+        torch.cuda.synchronize()
+        start = perf_counter()
+        output = upstream_forward(*args, **kwargs)
+        torch.cuda.synchronize()
+        forward_seconds = perf_counter() - start
+        return output
+
+    model.forward = timed_forward
+    with torch.inference_mode():
+        p = model.inference([str(path) for path in paths], process_res=resolution,
+                            process_res_method="upper_bound_resize", ref_view_strategy="saddle_balanced")
+    revision = json.loads((ROOT / "src/source_manifest.json").read_text())["Depth-Anything-3"]["commit"]
+    return p.extrinsics[:, :3, :], p.intrinsics, p.depth, p.conf, p.processed_images, size, revision, forward_seconds
+
+
 def export_model(run, names, ext, k, depth, confidence, rgb, original_size, budget):
     h, w = depth.shape[-2:]
     width, height = original_size
@@ -132,7 +160,7 @@ def export_model(run, names, ext, k, depth, confidence, rgb, original_size, budg
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("method", choices=("vggt", "vggt-omega"))
+    parser.add_argument("method", choices=("vggt", "vggt-omega", "da3-base"))
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("images", type=Path)
     parser.add_argument("run", type=Path)
@@ -155,7 +183,9 @@ def main():
         "method": args.method, "seed": 0, "input_count": len(names), "registered": names,
         "init_seconds": perf_counter() - started, "forward_seconds": forward,
         "input_size": list(size), "inference_size": [rgb.shape[2], rgb.shape[1]],
-        "preprocessing": "Aspect-preserving bicubic with rounding to model patch multiple, no crop/pad",
+        "preprocessing": ("DA3 upper_bound_resize, saddle_balanced, camera decoder, no pose inputs"
+                          if args.method == "da3-base" else
+                          "Aspect-preserving bicubic with rounding to model patch multiple, no crop/pad"),
         "point_count": count, "point_policy": "Uniform per view over upper half of finite depth confidence",
         "checkpoint": str(args.checkpoint.resolve()), "code_revision": revision,
         "peak_allocated_GiB": torch.cuda.max_memory_allocated() / 2**30,

@@ -32,6 +32,7 @@ def main():
     parser.add_argument("scene", choices=("Waymo-405841", "Dl3dv-2"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--count", type=int, default=64)
+    parser.add_argument("--part2", action="store_true")
     args = parser.parse_args()
     waymo = args.scene == "Waymo-405841"
     folder = "405841/FRONT/rgb" if waymo else "DL3DV-2/rgb"
@@ -72,13 +73,33 @@ def main():
         if hashes[name] not in seen:
             eligible.append(name)
             seen.add(hashes[name])
-    count = min(len(eligible), args.count)
+    stride = 10 if waymo else 30
+    sparse = []
+    if args.part2:
+        seen = {hashes[n] for n in test}
+        for name in names[1::stride]:
+            if hashes[name] not in seen:
+                sparse.append(name)
+                seen.add(hashes[name])
+        remaining = []
+        for name in names:
+            if hashes[name] not in seen:
+                remaining.append(name)
+                seen.add(hashes[name])
+        eligible = sorted(sparse + remaining)
+    count = len(eligible) if args.part2 else min(len(eligible), args.count)
     if count < 3:
         raise ValueError("Insufficient content-disjoint frames")
     train = [eligible[(len(eligible) - 1) * i // (count - 1)] for i in range(count)]
     for split, selection in (("train", train), ("test", test)):
         for name in selection:
             (args.output / "staging" / name).rename(args.output / split / name)
+    if args.part2:
+        for mode, subset in (("full", train), ("sparse", sparse)):
+            images = args.output / mode / "images"
+            images.mkdir(parents=True)
+            for name in subset:
+                (images / name).symlink_to(Path("../../train") / name)
     for path in (args.output / "staging").iterdir():
         path.unlink()
     (args.output / "staging").rmdir()
@@ -87,8 +108,13 @@ def main():
         "scene": args.scene, "source": str(args.archive.resolve()),
         "image_size": [384, 256] if waymo else [256, 256],
         "train": train, "test": test, "rgb_sha256": hashes,
+        **({"sparse": sparse, "sparse_stride": stride, "original_order": names,
+            "sparse_offset_zero_based": 1} if args.part2 else {}),
         "eligible_train_count": len(eligible),
-        "selection": "Every eighth sorted frame is held out; even index spacing among remaining unique RGB",
+        "selection": ("Hold out every eighth original frame, then select sparse indices 1::stride from the original "
+                      "sequence, removing held-out RGB and repeats. Full retains all eligible unique RGB, prioritizing "
+                      "sparse representatives." if args.part2 else
+                      "Every eighth sorted frame is held out; even index spacing among remaining unique RGB"),
         "preprocessing": "All methods use the same course-calibration rectified RGB; 1440x960 centered crop then 384x256"
         if waymo else "Course RGB at native 256x256; no rectification",
     }, indent=2) + "\n")

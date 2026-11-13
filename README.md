@@ -13,3 +13,6 @@ Git仅保存代码和文字记录。数据、权重、编译环境、三维模�
 
 服务器个人目录：`/hpc/home/aiaa3201_001/xingjian/project4`。
 队友原工程：`/hpc/home/aiaa3201_001/aiaa3201_phase2`，个人运行不覆盖它。
+
+- [受控对照的运行入口](docs/part1-runtime.md)涵盖标准 3DGS；DA3-BASE 可将 `part1_feedforward_job.sh` 的模型参数设为 `da3-base`，权重参数指向本地官方模型目录，最长边 420。
+- Part 2 新全量／稀疏实验使用独立的 `scripts/part2_job.sh`。先用 `part2_re10k_split.py` 或 `part1_outdoor_job.sh --part2` 构建各场景的冻结清单，再用 `jsub` 提交 `part2_job.sh <split> <full|sparse> <new-run>`。逐图和几何输出由 `part2_report.py` 汇总。旧 6→13 关键帧实验作为单独探索保留。
