@@ -12,3 +12,11 @@ SSH别名hpc001-mr-codex使用独立CODEX_HOME=/hpc/home/aiaa3201_001/.codex-mr�
 应在GPU作业内执行；脚本复制模型到个人输出目录后评价，不写回原模型。
 
 GitHub推送在本机进行；服务器不保存GitHub令牌。通过git bundle同步仓库，避免课程账号持有私人仓库凭据。
+
+## 2026-11-13连接验证
+
+远端Codex 0.167.2已安装于独立.local/mr-codex/bin，登录状态为ChatGPT。SSH App Server initialize握手成功，返回codexHome=/hpc/home/aiaa3201_001/.codex-mr。认证文件留远端专用目录，权限600，不进仓库。
+
+本机Codex App配置已添加hpc001-mr-codex与个人目录，保留原配置备份；当前运行实例尚未重新加载，侧栏注册尚未验证。可在合适时机重新打开App后检查，不自动中断其他会话。
+
+私人仓库：https://github.com/pheonix2006/aiaa3201-project4-xingjian 。服务器源码为独立副本；data/models/envs/cache为共享链接。
