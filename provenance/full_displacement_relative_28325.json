@@ -1,0 +1,7 @@
+{
+  "input_images": 244,
+  "registered_keyframes": 13,
+  "exported_leaf_gaussians": 42231,
+  "wall_seconds_including_initialization": 112.04937734594569,
+  "torch_peak_allocated_gib": 4.824349880218506
+}

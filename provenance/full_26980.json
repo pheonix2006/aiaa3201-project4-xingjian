@@ -1,0 +1,13 @@
+{
+  "input_images": 244,
+  "registered_keyframes": 6,
+  "exported_leaf_gaussians": 35744,
+  "wall_seconds_including_initialization": 27.849216029047966,
+  "torch_peak_allocated_gib": 4.287411212921143,
+  "heldout": {
+    "psnr": 12.36114752605845,
+    "ssim": 0.4335375326020377,
+    "lpips_vgg": 0.45765945826257975,
+    "black_pixel_fraction": 0.012895420619419644
+  }
+}
