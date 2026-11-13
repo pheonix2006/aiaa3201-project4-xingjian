@@ -1,0 +1,175 @@
+1
+00:00:00,748 --> 00:00:06,283
+Our project asks how photographs can become a three dimensional scene that we can view from new positions.
+
+2
+00:00:07,022 --> 00:00:09,279
+We are Xingjian Li and Xiangnan Gao.
+
+3
+00:00:10,018 --> 00:00:16,498
+In this progress report, we study two questions: which initialization gives a better starting point, and what happens
+
+4
+00:00:16,538 --> 00:00:18,524
+when we keep far fewer photographs?
+
+5
+00:00:20,758 --> 00:00:24,200
+First, estimate the cameras and initial geometry.
+
+6
+00:00:25,025 --> 00:00:28,561
+COLMAP does this by matching features across photographs.
+
+7
+00:00:29,373 --> 00:00:32,801
+VGGT and Ω use trained networks.
+
+8
+00:00:33,613 --> 00:00:40,811
+Each method then feeds the same Gaussian splatting system, which optimizes colored, semi transparent ellipsoids
+
+9
+00:00:40,851 --> 00:00:46,426
+to match the images. DA3-BASE adds a smaller model comparison.
+
+10
+00:00:48,736 --> 00:00:53,335
+We use three required scenes: an indoor room, a Waymo street, and an outdoor garden.
+
+11
+00:00:53,959 --> 00:00:58,094
+Each method gets sixty four training images and two thousand optimization steps.
+
+12
+00:00:58,719 --> 00:01:00,684
+Training and test content are separate.
+
+13
+00:01:01,309 --> 00:01:05,691
+Reference test cameras specify evaluation viewpoints, not training inputs.
+
+14
+00:01:06,327 --> 00:01:11,605
+Our three image metrics measure pixel accuracy, structural similarity, and perceptual distance.
+
+15
+00:01:13,754 --> 00:01:16,934
+The indoor comparison shows the clearest improvement.
+
+16
+00:01:17,712 --> 00:01:24,886
+Ω reaches eighteen point four six decibels, compared with thirteen point nine zero for COLMAP and ten point
+
+17
+00:01:24,926 --> 00:01:27,859
+seven seven for ordinary VGGT.
+
+18
+00:01:28,650 --> 00:01:34,473
+It improves all three image metrics against both methods on every one of the thirty five test views.
+
+19
+00:01:35,265 --> 00:01:40,385
+In these matched views, the room shape and furniture align more closely with the reference.
+
+20
+00:01:41,176 --> 00:01:46,465
+Ω also estimates more accurate camera positions and orientations in this scene.
+
+21
+00:01:48,752 --> 00:01:51,096
+The outdoor scenes give a different picture.
+
+22
+00:01:51,858 --> 00:02:00,138
+In the garden, Ω improves ordinary VGGT by six point three six decibels, but COLMAP remains best on all three
+
+23
+00:02:00,178 --> 00:02:09,583
+average metrics. On Waymo, COLMAP leads pixel accuracy, VGGT leads structural similarity, and Ω has the lowest
+
+24
+00:02:09,623 --> 00:02:14,740
+perceptual distance. That perceptual advantage over COLMAP is small.
+
+25
+00:02:15,502 --> 00:02:18,460
+Average scores and individual views both matter.
+
+26
+00:02:20,748 --> 00:02:25,097
+Ω needs about nine point one gibibytes of allocated GPU memory.
+
+27
+00:02:25,820 --> 00:02:30,573
+DA3-BASE uses three point four to four point eight, with lower quality here.
+
+28
+00:02:31,296 --> 00:02:36,000
+Input resizing differs by model: Ω processes more pixels on Waymo.
+
+29
+00:02:36,723 --> 00:02:42,503
+Each Ω job computed for about one minute, but waited eleven to thirteen minutes for a GPU.
+
+30
+00:02:44,752 --> 00:02:48,823
+Part two uses i3dgs without supplied camera poses.
+
+31
+00:02:49,598 --> 00:02:55,357
+For each scene, we compare full and sparse inputs using the same configuration and test views.
+
+32
+00:02:56,119 --> 00:03:00,829
+Sparse frames follow the required intervals, with test content excluded.
+
+33
+00:03:01,592 --> 00:03:05,471
+Full inputs achieve better average quality in all three scenes.
+
+34
+00:03:06,233 --> 00:03:12,478
+The pixel accuracy gap is small indoors, moderate on Waymo, and about two decibels in the garden.
+
+35
+00:03:14,742 --> 00:03:16,642
+Why is the indoor improvement small?
+
+36
+00:03:17,315 --> 00:03:23,536
+The full run receives one hundred forty two images, but exports only six keyframes and initializes at the sequence
+
+37
+00:03:23,576 --> 00:03:26,648
+end. The sparse run exports four.
+
+38
+00:03:27,332 --> 00:03:29,233
+Both struggle at early viewpoints.
+
+39
+00:03:29,917 --> 00:03:34,770
+Effective view coverage and initialization timing may therefore matter alongside input count.
+
+40
+00:03:35,442 --> 00:03:37,573
+This is a lead for further experiments.
+
+41
+00:03:39,743 --> 00:03:46,031
+Next, we will select poorly covered views, generate or restore observations, and reconstruct again for at least
+
+42
+00:03:46,071 --> 00:03:52,146
+two rounds. Each round will use the same untouched test set and geometric consistency checks.
+
+43
+00:03:52,842 --> 00:03:57,110
+We have completed twelve initialization runs and six full versus sparse runs.
+
+44
+00:03:57,806 --> 00:03:58,544
+Thank you.

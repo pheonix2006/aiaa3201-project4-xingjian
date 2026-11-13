@@ -1,0 +1,16 @@
+{
+  "duration_seconds": 240.0,
+  "size_bytes": 9533726,
+  "video": "H.264 1920x1080 30fps",
+  "audio": "AAC stereo 48kHz",
+  "subtitle_events": 44,
+  "subtitle_overlap_count": 0,
+  "integrated_loudness_lufs": -16.1,
+  "true_peak_dbtp": -1.48,
+  "visual_review": "nine scene samples inspected; no clipping or content overlap",
+  "canvas_submitted": false,
+  "sha256": "335f32bd52c42cb9b5015fa102161660e1ed1e7654116dee5f609a5eccb968d8",
+  "full_decode_errors": 0,
+  "pcm_audio_boundary_check": "passed; joined PCM then single AAC encode",
+  "narration_check": "Independent tiny.en transcription recovered all sections and reported numerical results; names and technical words have ASR spelling variants."
+}

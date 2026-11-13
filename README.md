@@ -18,5 +18,7 @@ Git保存代码、文字记录和审核报告。数据、权重、编译环境�
 - Part 2 新全量／稀疏实验使用独立的 `scripts/part2_job.sh`。先用 `part2_re10k_split.py` 或 `part1_outdoor_job.sh --part2` 构建各场景的冻结清单，再用 `jsub` 提交 `part2_job.sh <split> <full|sparse> <new-run>`。逐图和几何输出由 `part2_report.py` 汇总。旧 6→13 关键帧实验作为单独探索保留。
 # 中文审核报告
 
+[四分钟英文配音视频](output/video/project4-XingjianLIXiangnanGAO.mp4) · [英文讲稿](output/video/narration-English.txt) · [视频制作与验收说明](output/video/README.md)。1080p、英文合成旁白与嵌入字幕，本地已制作，待本人审核，未提交Canvas。
+
 [实验与展示主线报告（PDF）](output/pdf/题四实验与展示主线报告.pdf) · [可编辑正文](docs/阶段报告.md)。2026-11-13已完成COLMAP/VGGT/VGGT-Ω三种原题方法与DA3-BASE拓展，三场景十二组；i3dgs完整／稀疏六组已完成。Ω416权重下载与校验通过。报告用于审核与准备四分钟视频；尚未提交Canvas。
 

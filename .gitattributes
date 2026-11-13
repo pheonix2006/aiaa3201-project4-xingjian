@@ -3,3 +3,4 @@
 *.py text eol=lf
 *.patch text eol=lf
 *.pdf binary
+*.mp4 binary

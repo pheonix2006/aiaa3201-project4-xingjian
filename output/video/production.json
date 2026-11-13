@@ -1,0 +1,73 @@
+{
+  "voice": "en-US-AriaNeural",
+  "synthetic_narration": true,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_seconds": 240,
+  "scenes": [
+    {
+      "scene": "question",
+      "duration": 20,
+      "source_voice_duration": 18.936,
+      "tempo": 1.0180645161290323,
+      "start": 0
+    },
+    {
+      "scene": "pipeline",
+      "duration": 28,
+      "source_voice_duration": 24.624,
+      "tempo": 0.9257142857142856,
+      "start": 20
+    },
+    {
+      "scene": "protocol",
+      "duration": 25,
+      "source_voice_duration": 27.336,
+      "tempo": 1.1583050847457625,
+      "start": 48
+    },
+    {
+      "scene": "indoor",
+      "duration": 35,
+      "source_voice_duration": 32.256,
+      "tempo": 0.96,
+      "start": 73
+    },
+    {
+      "scene": "across_scenes",
+      "duration": 32,
+      "source_voice_duration": 29.928,
+      "tempo": 0.9780392156862745,
+      "start": 108
+    },
+    {
+      "scene": "resources",
+      "duration": 24,
+      "source_voice_duration": 23.112,
+      "tempo": 1.0226548672566371,
+      "start": 140
+    },
+    {
+      "scene": "sparse",
+      "duration": 30,
+      "source_voice_duration": 27.96,
+      "tempo": 0.9776223776223776,
+      "start": 164
+    },
+    {
+      "scene": "failure",
+      "duration": 25,
+      "source_voice_duration": 25.68,
+      "tempo": 1.088135593220339,
+      "start": 194
+    },
+    {
+      "scene": "next",
+      "duration": 21,
+      "source_voice_duration": 21.024,
+      "tempo": 1.0726530612244898,
+      "start": 219
+    }
+  ]
+}
