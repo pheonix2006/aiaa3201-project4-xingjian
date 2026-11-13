@@ -1,0 +1,197 @@
+{
+  "scope": "64 train images per scene, 2000 steps, content-disjoint fixed test split",
+  "omega": "pending official gated checkpoint",
+  "rows": [
+    {
+      "scene": "Re10k-1",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 48.82437064126134,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 2120.0,
+      "init_forward_seconds": null,
+      "train_seconds": 18.47293085884303,
+      "train_peak_allocated_gib": 0.1387157440185547,
+      "train_peak_reserved_gib": 0.212890625,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "total_compute_seconds": 73.46757857548073,
+      "ate_rmse_reference_units": 0.010604881391875091,
+      "rotation_median_deg": 2.447951667034906,
+      "psnr": 13.897886142445627,
+      "ssim": 0.4485299987452371,
+      "lpips_vgg": 0.319196264232908,
+      "black_pixel_fraction": 0.0
+    },
+    {
+      "scene": "Re10k-1",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 25.466282106935978,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 7.643206867389381,
+      "train_seconds": 17.788228808902204,
+      "train_peak_allocated_gib": 0.3590884208679199,
+      "train_peak_reserved_gib": 0.59765625,
+      "init_peak_allocated_gib": 9.69290018081665,
+      "init_peak_reserved_gib": 12.220703125,
+      "total_compute_seconds": 46.82594267372042,
+      "ate_rmse_reference_units": 0.040747039139550176,
+      "rotation_median_deg": 4.789788533068122,
+      "psnr": 10.774551332106837,
+      "ssim": 0.3101012510912759,
+      "lpips_vgg": 0.5853872605732509,
+      "black_pixel_fraction": 0.008482578822544643
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 64.41704301163554,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 2426.0,
+      "init_forward_seconds": null,
+      "train_seconds": 15.209480681922287,
+      "train_peak_allocated_gib": 0.11099672317504883,
+      "train_peak_reserved_gib": 0.15234375,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "total_compute_seconds": 83.04704845696688,
+      "ate_rmse_reference_units": 0.6202823048175607,
+      "rotation_median_deg": 2.519559885588218,
+      "psnr": 16.31012650088544,
+      "ssim": 0.5092743241786957,
+      "lpips_vgg": 0.5188129007816314,
+      "black_pixel_fraction": 1.6682943096384408e-05
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 22.92330392310396,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 4.6349512110464275,
+      "train_seconds": 20.182989581953734,
+      "train_peak_allocated_gib": 0.2621893882751465,
+      "train_peak_reserved_gib": 0.421875,
+      "init_peak_allocated_gib": 8.468686580657959,
+      "init_peak_reserved_gib": 10.05078125,
+      "total_compute_seconds": 46.7679941188544,
+      "ate_rmse_reference_units": 0.7209924179807622,
+      "rotation_median_deg": 4.162895687170428,
+      "psnr": 16.019300686049586,
+      "ssim": 0.5501161658763886,
+      "lpips_vgg": 0.5640652799606323,
+      "black_pixel_fraction": 4.6793623005214614e-05
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 14.79127537086606,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 3069.0,
+      "init_forward_seconds": null,
+      "train_seconds": 12.536321667023003,
+      "train_peak_allocated_gib": 0.11096477508544922,
+      "train_peak_reserved_gib": 0.150390625,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "total_compute_seconds": 30.637324353680015,
+      "ate_rmse_reference_units": 0.00975028825094279,
+      "rotation_median_deg": 0.1644437661915225,
+      "psnr": 25.11812642201612,
+      "ssim": 0.8323304439202334,
+      "lpips_vgg": 0.2501049595765578,
+      "black_pixel_fraction": 3.638634314903846e-05
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 26.46056117862463,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 7.6430249428376555,
+      "train_seconds": 20.240217133425176,
+      "train_peak_allocated_gib": 0.27425384521484375,
+      "train_peak_reserved_gib": 0.380859375,
+      "init_peak_allocated_gib": 9.69290018081665,
+      "init_peak_reserved_gib": 12.220703125,
+      "total_compute_seconds": 50.35007555875927,
+      "ate_rmse_reference_units": 0.04131104975604887,
+      "rotation_median_deg": 0.5466246472337468,
+      "psnr": 15.750017396033956,
+      "ssim": 0.4556148709394993,
+      "lpips_vgg": 0.5259792911700714,
+      "black_pixel_fraction": 0.00012676532451923078
+    }
+  ],
+  "paired": {
+    "Re10k-1": {
+      "vggt": {
+        "heldout_count": 35,
+        "mean_delta_vs_colmap": {
+          "psnr": -3.123334810338789,
+          "ssim": -0.13842874765396118,
+          "lpips_vgg": 0.26619099634034293
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      }
+    },
+    "Waymo-405841": {
+      "vggt": {
+        "heldout_count": 25,
+        "mean_delta_vs_colmap": {
+          "psnr": -0.2908258148358505,
+          "ssim": 0.04084184169769287,
+          "lpips_vgg": 0.04525237917900085
+        },
+        "better_count_vs_colmap": {
+          "psnr": 7,
+          "ssim": 25,
+          "lpips_vgg": 5
+        }
+      }
+    },
+    "Dl3dv-2": {
+      "vggt": {
+        "heldout_count": 39,
+        "mean_delta_vs_colmap": {
+          "psnr": -9.368109025982154,
+          "ssim": -0.376715572980734,
+          "lpips_vgg": 0.2758743315935135
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      }
+    }
+  }
+}
