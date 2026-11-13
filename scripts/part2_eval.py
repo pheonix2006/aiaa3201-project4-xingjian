@@ -54,12 +54,20 @@ def main():
         raise ValueError("Fewer than three registered keyframes for Sim(3)")
     estimated = np.linalg.inv(np.array([f["Rt"] for f in frames]))[:, :3, 3]
     target = np.array([reference_c2w(reference[n])[:3, 3] for n in names])
-    if np.linalg.matrix_rank(estimated - estimated.mean(0), tol=1e-7) < 2:
-        raise ValueError("Registered training camera centers are degenerate")
+    conditioning = {}
+    for label, points in (("estimated", estimated), ("reference", target)):
+        values = np.linalg.svd(points - points.mean(0), compute_uv=False)
+        ratio = float(values[1] / values[0]) if values[0] > 0 else 0.
+        conditioning[label] = {"singular_values": values.tolist(), "second_over_first": ratio}
+    pose_condition = {"fit_frames": names, "fit_count": len(names), "centers": conditioning}
+    (run / "pose_conditioning.json").write_text(json.dumps(pose_condition, indent=2, allow_nan=False) + "\n")
+    if any(c["singular_values"][0] <= 1e-7 or c["second_over_first"] < 1e-3 for c in conditioning.values()):
+        raise ValueError("Sim(3) alignment unavailable: training camera centers are coincident or nearly collinear")
     scale, rot, translation, singular = align_sim3(estimated, target)
     aligned = scale * estimated @ rot.T + translation
     error = np.linalg.norm(aligned - target, axis=1)
     pose = {"alignment": "Umeyama positive Sim(3) fitted on all registered training keyframes",
+            "conditioning": pose_condition,
             "ate_rmse": float(np.sqrt(np.mean(error**2))), "covariance_singular_values": singular.tolist(),
             "scale": scale, "rotation": rot.tolist(), "translation": translation.tolist(),
             "trajectory": [{"name": n, "estimated": e.tolist(), "aligned": a.tolist(), "reference": t.tolist()}
