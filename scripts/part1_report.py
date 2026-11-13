@@ -42,6 +42,8 @@ def main():
             "steps": total["iterations"], "init_seconds": init["init_seconds"],
             "init_device": init.get("gpu", f"CPU ({init.get('threads', '?')} threads)"),
             "init_point_count": init["point_count"], "init_forward_seconds": init.get("forward_seconds"),
+            "init_inference_width": init.get("inference_size", [None, None])[0],
+            "init_inference_height": init.get("inference_size", [None, None])[1],
             "train_seconds": train["train_seconds"],
             "train_peak_allocated_gib": train["peak_allocated_GiB"],
             "train_peak_reserved_gib": train["peak_reserved_GiB"],
