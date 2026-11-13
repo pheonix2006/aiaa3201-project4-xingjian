@@ -1,0 +1,529 @@
+{
+  "scope": "Four methods, three scenes, 64 frozen inputs, 2000 steps, seed 0; DA3-BASE extension",
+  "omega_jobs": [
+    28970,
+    28988,
+    28989
+  ],
+  "rows": [
+    {
+      "scene": "Re10k-1",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 48.82437064126134,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 2120.0,
+      "init_forward_seconds": null,
+      "init_inference_width": null,
+      "init_inference_height": null,
+      "train_seconds": 18.47293085884303,
+      "train_peak_allocated_gib": 0.1387157440185547,
+      "train_peak_reserved_gib": 0.212890625,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "eval_seconds": 5.85078755998984,
+      "eval_peak_allocated_gib": 0.3603239059448242,
+      "eval_peak_reserved_gib": 0.369140625,
+      "total_compute_seconds": 73.46757857548073,
+      "ate_rmse_reference_units": 0.010604881391875091,
+      "rotation_median_deg": 2.447951667034906,
+      "psnr": 13.897886142445627,
+      "ssim": 0.4485299987452371,
+      "lpips_vgg": 0.319196264232908,
+      "black_pixel_fraction": 0.0
+    },
+    {
+      "scene": "Re10k-1",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 25.466282106935978,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 7.643206867389381,
+      "init_inference_width": 420.0,
+      "init_inference_height": 420.0,
+      "train_seconds": 17.788228808902204,
+      "train_peak_allocated_gib": 0.3590884208679199,
+      "train_peak_reserved_gib": 0.59765625,
+      "init_peak_allocated_gib": 9.69290018081665,
+      "init_peak_reserved_gib": 12.220703125,
+      "eval_seconds": 3.305159700103104,
+      "eval_peak_allocated_gib": 0.3936944007873535,
+      "eval_peak_reserved_gib": 0.5234375,
+      "total_compute_seconds": 46.82594267372042,
+      "ate_rmse_reference_units": 0.040747039139550176,
+      "rotation_median_deg": 4.789788533068122,
+      "psnr": 10.774551332106837,
+      "ssim": 0.3101012510912759,
+      "lpips_vgg": 0.5853872605732509,
+      "black_pixel_fraction": 0.008482578822544643
+    },
+    {
+      "scene": "Re10k-1",
+      "initialization": "vggt-omega",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 29.151611173525453,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 5.224976505152881,
+      "init_inference_width": 416.0,
+      "init_inference_height": 416.0,
+      "train_seconds": 19.20320155657828,
+      "train_peak_allocated_gib": 0.31514453887939453,
+      "train_peak_reserved_gib": 0.505859375,
+      "init_peak_allocated_gib": 9.132148265838623,
+      "init_peak_reserved_gib": 9.638671875,
+      "eval_seconds": 4.433938065543771,
+      "eval_peak_allocated_gib": 0.38591432571411133,
+      "eval_peak_reserved_gib": 0.400390625,
+      "total_compute_seconds": 53.1410210961476,
+      "ate_rmse_reference_units": 0.008718245267322374,
+      "rotation_median_deg": 0.8511632598509955,
+      "psnr": 18.45541784364757,
+      "ssim": 0.6724251866340637,
+      "lpips_vgg": 0.16677896295275008,
+      "black_pixel_fraction": 5.5367606026785714e-05
+    },
+    {
+      "scene": "Re10k-1",
+      "initialization": "da3-base",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 23.19997396506369,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 2.624230226036161,
+      "init_inference_width": 420.0,
+      "init_inference_height": 420.0,
+      "train_seconds": 19.51998938107863,
+      "train_peak_allocated_gib": 0.36801910400390625,
+      "train_peak_reserved_gib": 0.623046875,
+      "init_peak_allocated_gib": 4.7622761726379395,
+      "init_peak_reserved_gib": 6.099609375,
+      "eval_seconds": 3.2959271199069917,
+      "eval_peak_allocated_gib": 0.3937215805053711,
+      "eval_peak_reserved_gib": 0.529296875,
+      "total_compute_seconds": 46.399307310115546,
+      "ate_rmse_reference_units": 0.050420950718557477,
+      "rotation_median_deg": 4.198494051576108,
+      "psnr": 11.968071233346759,
+      "ssim": 0.3433914235660008,
+      "lpips_vgg": 0.4619934780257089,
+      "black_pixel_fraction": 0.003053501674107143
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 64.41704301163554,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 2426.0,
+      "init_forward_seconds": null,
+      "init_inference_width": null,
+      "init_inference_height": null,
+      "train_seconds": 15.209480681922287,
+      "train_peak_allocated_gib": 0.11099672317504883,
+      "train_peak_reserved_gib": 0.15234375,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "eval_seconds": 3.1494009378366172,
+      "eval_peak_allocated_gib": 0.4341554641723633,
+      "eval_peak_reserved_gib": 0.45703125,
+      "total_compute_seconds": 83.04704845696688,
+      "ate_rmse_reference_units": 0.6202823048175607,
+      "rotation_median_deg": 2.519559885588218,
+      "psnr": 16.31012650088544,
+      "ssim": 0.5092743241786957,
+      "lpips_vgg": 0.5188129007816314,
+      "black_pixel_fraction": 1.6682943096384408e-05
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 22.92330392310396,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 4.6349512110464275,
+      "init_inference_width": 420.0,
+      "init_inference_height": 280.0,
+      "train_seconds": 20.182989581953734,
+      "train_peak_allocated_gib": 0.2621893882751465,
+      "train_peak_reserved_gib": 0.421875,
+      "init_peak_allocated_gib": 8.468686580657959,
+      "init_peak_reserved_gib": 10.05078125,
+      "eval_seconds": 3.3978822780773044,
+      "eval_peak_allocated_gib": 0.45666980743408203,
+      "eval_peak_reserved_gib": 0.59765625,
+      "total_compute_seconds": 46.7679941188544,
+      "ate_rmse_reference_units": 0.7209924179807622,
+      "rotation_median_deg": 4.162895687170428,
+      "psnr": 16.019300686049586,
+      "ssim": 0.5501161658763886,
+      "lpips_vgg": 0.5640652799606323,
+      "black_pixel_fraction": 4.6793623005214614e-05
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "vggt-omega",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 28.89630126208067,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 4.530667809769511,
+      "init_inference_width": 512.0,
+      "init_inference_height": 336.0,
+      "train_seconds": 20.805067447945476,
+      "train_peak_allocated_gib": 0.34934234619140625,
+      "train_peak_reserved_gib": 0.5078125,
+      "init_peak_allocated_gib": 9.10736608505249,
+      "init_peak_reserved_gib": 9.599609375,
+      "eval_seconds": 3.627231157384813,
+      "eval_peak_allocated_gib": 0.47074413299560547,
+      "eval_peak_reserved_gib": 0.609375,
+      "total_compute_seconds": 53.62409689556807,
+      "ate_rmse_reference_units": 0.6457901833711591,
+      "rotation_median_deg": 2.1141330440268735,
+      "psnr": 16.120056288762658,
+      "ssim": 0.5279727911949158,
+      "lpips_vgg": 0.514491685628891,
+      "black_pixel_fraction": 3.7841797857254276e-05
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "da3-base",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 14.505401813425124,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 1.4700443120673299,
+      "init_inference_width": 420.0,
+      "init_inference_height": 280.0,
+      "train_seconds": 21.101418116129935,
+      "train_peak_allocated_gib": 0.26595163345336914,
+      "train_peak_reserved_gib": 0.396484375,
+      "init_peak_allocated_gib": 3.409752368927002,
+      "init_peak_reserved_gib": 4.146484375,
+      "eval_seconds": 3.8713363632559776,
+      "eval_peak_allocated_gib": 0.4566779136657715,
+      "eval_peak_reserved_gib": 0.59765625,
+      "total_compute_seconds": 39.742607600055635,
+      "ate_rmse_reference_units": 3.5352376485887,
+      "rotation_median_deg": 4.619574695379672,
+      "psnr": 14.345767884703887,
+      "ssim": 0.4916804194450378,
+      "lpips_vgg": 0.6101556921005249,
+      "black_pixel_fraction": 4.2724609375e-05
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 14.79127537086606,
+      "init_device": "CPU (4 threads)",
+      "init_point_count": 3069.0,
+      "init_forward_seconds": null,
+      "init_inference_width": null,
+      "init_inference_height": null,
+      "train_seconds": 12.536321667023003,
+      "train_peak_allocated_gib": 0.11096477508544922,
+      "train_peak_reserved_gib": 0.150390625,
+      "init_peak_allocated_gib": null,
+      "init_peak_reserved_gib": null,
+      "eval_seconds": 3.047914309427142,
+      "eval_peak_allocated_gib": 0.35622596740722656,
+      "eval_peak_reserved_gib": 0.376953125,
+      "total_compute_seconds": 30.637324353680015,
+      "ate_rmse_reference_units": 0.00975028825094279,
+      "rotation_median_deg": 0.1644437661915225,
+      "psnr": 25.11812642201612,
+      "ssim": 0.8323304439202334,
+      "lpips_vgg": 0.2501049595765578,
+      "black_pixel_fraction": 3.638634314903846e-05
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 26.46056117862463,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 7.6430249428376555,
+      "init_inference_width": 420.0,
+      "init_inference_height": 420.0,
+      "train_seconds": 20.240217133425176,
+      "train_peak_allocated_gib": 0.27425384521484375,
+      "train_peak_reserved_gib": 0.380859375,
+      "init_peak_allocated_gib": 9.69290018081665,
+      "init_peak_reserved_gib": 12.220703125,
+      "eval_seconds": 3.37431285623461,
+      "eval_peak_allocated_gib": 0.37914085388183594,
+      "eval_peak_reserved_gib": 0.3984375,
+      "total_compute_seconds": 50.35007555875927,
+      "ate_rmse_reference_units": 0.04131104975604887,
+      "rotation_median_deg": 0.5466246472337468,
+      "psnr": 15.750017396033956,
+      "ssim": 0.4556148709394993,
+      "lpips_vgg": 0.5259792911700714,
+      "black_pixel_fraction": 0.00012676532451923078
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "vggt-omega",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 26.234765321947634,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 4.416315754875541,
+      "init_inference_width": 416.0,
+      "init_inference_height": 416.0,
+      "train_seconds": 18.975957637652755,
+      "train_peak_allocated_gib": 0.25725221633911133,
+      "train_peak_reserved_gib": 0.349609375,
+      "init_peak_allocated_gib": 9.132148265838623,
+      "init_peak_reserved_gib": 9.638671875,
+      "eval_seconds": 3.5846438091248274,
+      "eval_peak_allocated_gib": 0.37663745880126953,
+      "eval_peak_reserved_gib": 0.40234375,
+      "total_compute_seconds": 49.07709020934999,
+      "ate_rmse_reference_units": 0.014393296325461635,
+      "rotation_median_deg": 0.1973640642379771,
+      "psnr": 22.114598085376535,
+      "ssim": 0.7164907730542697,
+      "lpips_vgg": 0.32593501989658064,
+      "black_pixel_fraction": 0.00019132173978365384
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "da3-base",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 26.878276098519564,
+      "init_device": "NVIDIA A30",
+      "init_point_count": 99968.0,
+      "init_forward_seconds": 2.149515106342733,
+      "init_inference_width": 420.0,
+      "init_inference_height": 420.0,
+      "train_seconds": 19.895616346038878,
+      "train_peak_allocated_gib": 0.26992273330688477,
+      "train_peak_reserved_gib": 0.46484375,
+      "init_peak_allocated_gib": 4.7622761726379395,
+      "init_peak_reserved_gib": 6.099609375,
+      "eval_seconds": 4.148248970508575,
+      "eval_peak_allocated_gib": 0.3781576156616211,
+      "eval_peak_reserved_gib": 0.396484375,
+      "total_compute_seconds": 51.24716770276427,
+      "ate_rmse_reference_units": 0.04649991928291962,
+      "rotation_median_deg": 0.40811268303123166,
+      "psnr": 19.037740083815944,
+      "ssim": 0.5722846251267654,
+      "lpips_vgg": 0.4055549632280301,
+      "black_pixel_fraction": 0.00017293294270833334
+    }
+  ],
+  "paired": {
+    "Waymo-405841": {
+      "vggt": {
+        "heldout_count": 25,
+        "mean_delta_vs_colmap": {
+          "psnr": -0.2908258148358505,
+          "ssim": 0.04084184169769287,
+          "lpips_vgg": 0.04525237917900085
+        },
+        "better_count_vs_colmap": {
+          "psnr": 7,
+          "ssim": 25,
+          "lpips_vgg": 5
+        }
+      },
+      "vggt-omega": {
+        "heldout_count": 25,
+        "mean_delta_vs_colmap": {
+          "psnr": -0.19007021212277997,
+          "ssim": 0.01869846701622009,
+          "lpips_vgg": -0.004321215152740479
+        },
+        "better_count_vs_colmap": {
+          "psnr": 9,
+          "ssim": 22,
+          "lpips_vgg": 14
+        }
+      },
+      "da3-base": {
+        "heldout_count": 25,
+        "mean_delta_vs_colmap": {
+          "psnr": -1.96435861618155,
+          "ssim": -0.017593904733657836,
+          "lpips_vgg": 0.09134279131889343
+        },
+        "better_count_vs_colmap": {
+          "psnr": 1,
+          "ssim": 11,
+          "lpips_vgg": 0
+        }
+      },
+      "vggt-omega_vs_vggt": {
+        "heldout_count": 25,
+        "mean_delta_vs_vggt": {
+          "psnr": 0.10075560271307055,
+          "ssim": -0.022143374681472778,
+          "lpips_vgg": -0.049573594331741334
+        },
+        "better_count_vs_vggt": {
+          "psnr": 14,
+          "ssim": 5,
+          "lpips_vgg": 20
+        }
+      }
+    },
+    "Dl3dv-2": {
+      "vggt": {
+        "heldout_count": 39,
+        "mean_delta_vs_colmap": {
+          "psnr": -9.368109025982154,
+          "ssim": -0.376715572980734,
+          "lpips_vgg": 0.2758743315935135
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      },
+      "vggt-omega": {
+        "heldout_count": 39,
+        "mean_delta_vs_colmap": {
+          "psnr": -3.0035283366395804,
+          "ssim": -0.11583967086596367,
+          "lpips_vgg": 0.07583006032002278
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 1
+        }
+      },
+      "da3-base": {
+        "heldout_count": 39,
+        "mean_delta_vs_colmap": {
+          "psnr": -6.080386338200167,
+          "ssim": -0.260045818793468,
+          "lpips_vgg": 0.15545000365147224
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      },
+      "vggt-omega_vs_vggt": {
+        "heldout_count": 39,
+        "mean_delta_vs_vggt": {
+          "psnr": 6.364580689342574,
+          "ssim": 0.26087590211477035,
+          "lpips_vgg": -0.2000442712734907
+        },
+        "better_count_vs_vggt": {
+          "psnr": 39,
+          "ssim": 39,
+          "lpips_vgg": 39
+        }
+      }
+    },
+    "Re10k-1": {
+      "vggt": {
+        "heldout_count": 35,
+        "mean_delta_vs_colmap": {
+          "psnr": -3.123334810338789,
+          "ssim": -0.13842874765396118,
+          "lpips_vgg": 0.26619099634034293
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      },
+      "vggt-omega": {
+        "heldout_count": 35,
+        "mean_delta_vs_colmap": {
+          "psnr": 4.557531701201945,
+          "ssim": 0.22389518788882665,
+          "lpips_vgg": -0.1524173012801579
+        },
+        "better_count_vs_colmap": {
+          "psnr": 35,
+          "ssim": 35,
+          "lpips_vgg": 35
+        }
+      },
+      "da3-base": {
+        "heldout_count": 35,
+        "mean_delta_vs_colmap": {
+          "psnr": -1.9298149090988674,
+          "ssim": -0.10513857517923628,
+          "lpips_vgg": 0.14279721379280091
+        },
+        "better_count_vs_colmap": {
+          "psnr": 0,
+          "ssim": 0,
+          "lpips_vgg": 0
+        }
+      },
+      "vggt-omega_vs_vggt": {
+        "heldout_count": 35,
+        "mean_delta_vs_vggt": {
+          "psnr": 7.680866511540734,
+          "ssim": 0.3623239355427878,
+          "lpips_vgg": -0.41860829762050084
+        },
+        "better_count_vs_vggt": {
+          "psnr": 35,
+          "ssim": 35,
+          "lpips_vgg": 35
+        }
+      }
+    }
+  },
+  "validation": {
+    "runs": 12,
+    "renders": {
+      "total": 396,
+      "vggt-omega": 99
+    }
+  }
+}

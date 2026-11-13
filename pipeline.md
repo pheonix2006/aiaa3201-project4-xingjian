@@ -45,3 +45,7 @@ Part 2 另有三张几何近景图，位于 `results/part2_geometry_closeups_v2`
 ### VGGT-Ω 复现权重补测
 
 11/13 确认 ModelScope 公开镜像发布了同名 416 复现权重，镜像文件版本和 SHA256 见 `provenance/omega416_modelscope.json`。其许可证与上游源码一致。下载日志和原始元数据保存在 `runs/deps/omega416`、`logs/omega416_download.log`。官方加载器实际输入为 Re10k-1 / Dl3dv-2 416×416，Waymo 512×336；每组仍使用冻结的 64 张训练图、2,000 步和 35/25/39 张保留图。
+
+Ω 补测完成。ModelScope 镜像文件 4,576,703,488 字节和完整 SHA256 已核对。上游模型的 1,411 个 state_dict 项名称和形状均匹配。GPU 作业 28970/28988/28989 全部成功，排队 10.97/12.73/12.83 分钟，调度运行 83/64/61 秒。A30 初始化分配/保留峰值为 9.11–9.13 / 9.60–9.64 GiB。三组各注册 64 个相机、99,968 个初始点。Waymo Ω 512×336 的像素数比 VGGT 420×280 多 46.3%。
+
+Ω 的 Re10k-1、Waymo、Dl3dv-2 PSNR/SSIM/LPIPS 分别为 18.455/0.6724/0.1668、16.120/0.5280/0.5145、22.115/0.7165/0.3259。Re10k-1 三项逐图均优于 COLMAP 和 VGGT。Waymo Ω 在四方法中平均 LPIPS 最低，PSNR 和 SSIM 的最高值分别来自 COLMAP 和 VGGT。Dl3dv-2 Ω 三项逐图均优于 VGGT，COLMAP 三项均值仍领先。详见 `results/part1_four_methods_64_all` 和 `provenance/part1_four_methods_64_all.json`。十二组 396 张渲染全部通过校验。下一阶段为报告整合或另行确定正式密集规模，本轮 GPU 已释放。
