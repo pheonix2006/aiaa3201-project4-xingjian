@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+from time import perf_counter
 from collections import Counter
 
 root = Path(__file__).resolve().parents[1]
@@ -13,11 +14,21 @@ source = source.replace("start = time.perf_counter()", "install_diagnostics(Reco
 source = source.replace("'gpu': torch.cuda.get_device_name(0)", "'torch_peak_reserved_gib':torch.cuda.max_memory_reserved()/1024**3,\n          'gpu': torch.cuda.get_device_name(0)")
 events = {"bootstrap": [], "incremental_outcomes": {}, "status": "failed"}
 counts = Counter()
+state = {}
 
 
 def install_diagnostics(task):
+    import torch
+
+    torch.cuda.reset_peak_memory_stats()
+    state["started"] = perf_counter()
+    original_init = task.__init__
     original_bootstrap = task._process_bootstrap_frame
     original_incremental = task.incremental_recons
+
+    def init(self, *args, **kwargs):
+        original_init(self, *args, **kwargs)
+        state["task"] = self
 
     def bootstrap(self, image, info, desc_kpts, vpr_feature, frameID, pbar):
         pending = self._recon_bootstrap_keyframe_dicts is not None
@@ -32,6 +43,7 @@ def install_diagnostics(task):
         counts["accepted" if result[0] else str(result[1])] += 1
         return result
 
+    task.__init__ = init
     task._process_bootstrap_frame = bootstrap
     task.incremental_recons = incremental
 
@@ -44,5 +56,15 @@ except BaseException as exc:
     events["error"] = f"{type(exc).__name__}: {exc}"
     raise
 finally:
+    if "started" in state:
+        import torch
+
+        events["attempt_seconds"] = perf_counter() - state["started"]
+        events["peak_allocated_gib"] = torch.cuda.max_memory_allocated() / 2**30
+        events["peak_reserved_gib"] = torch.cuda.max_memory_reserved() / 2**30
+    if "task" in state:
+        task = state["task"]
+        events["input_images"] = len(task.dataset)
+        events["registered_keyframes"] = len(task.scene_model.keyframes)
     events["incremental_outcomes"] = dict(counts)
     (run / "reconstruction_diagnostics.json").write_text(json.dumps(events, indent=2) + "\n")

@@ -23,6 +23,9 @@ ln -s "$project/cache/torch/hub/gmberton_MegaLoc_main" "$TORCH_HOME/hub/gmberton
 cp "$project/src/i3dgs/models/cache/"*.pt "$run/models/cache/"
 ln -s "$project/src/i3dgs/models/depth_anything_v2_vits.pth" "$run/models/depth_anything_v2_vits.pth"
 ln -s "$project/src/i3dgs/submodules" "$run/submodules"
+for directory in poses scene dataloaders; do
+    ln -s "$project/src/i3dgs/$directory" "$run/$directory"
+done
 cp "$project/src/source_manifest.json" "$run/"
 nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv
 python -u "$project/scripts/part2_train.py" -s "$split/$mode" -m "$run" \

@@ -101,22 +101,22 @@ def main():
             if not evaluate and not error and error_file.exists():
                 error = error_file.read_text().strip().splitlines()[-1:]
                 error = error[0] if error else None
+            registered = train.get("registered_keyframes", diag.get("registered_keyframes", len(keyframes)))
             rows.append({
                 "scene": scene, "mode": mode,
                 "status": "evaluated" if evaluate else ("evaluation_unavailable" if train else "failed"),
                 "failure": error,
                 "input_count": len(manifest["train" if mode == "full" else "sparse"]),
-                "registered_keyframes": train.get("registered_keyframes", len(keyframes)),
-                "keyframe_fraction": train.get("registered_keyframes", len(keyframes)) /
-                    len(manifest["train" if mode == "full" else "sparse"]),
+                "registered_keyframes": registered,
+                "keyframe_fraction": registered / len(manifest["train" if mode == "full" else "sparse"]),
                 "leaf_gaussians": train.get("exported_leaf_gaussians"),
                 "test_count": evaluate.get("test_count"),
                 "ate_all_registered": poses[i].get("ate_rmse"),
                 "common_registered_count": len(common),
                 "ate_common_registered": common_ate[i],
-                "reconstruction_seconds": train.get("wall_seconds_including_initialization"),
-                "peak_allocated_gib": train.get("torch_peak_allocated_gib"),
-                "peak_reserved_gib": train.get("torch_peak_reserved_gib"),
+                "reconstruction_seconds": train.get("wall_seconds_including_initialization", diag.get("attempt_seconds")),
+                "peak_allocated_gib": train.get("torch_peak_allocated_gib", diag.get("peak_allocated_gib")),
+                "peak_reserved_gib": train.get("torch_peak_reserved_gib", diag.get("peak_reserved_gib")),
                 "eval_seconds": evaluate.get("eval_seconds"),
                 "black_pixel_fraction": evaluate.get("means", {}).get("black_pixel_fraction"),
                 **{k: evaluate.get("means", {}).get(k) for k in METRICS},
