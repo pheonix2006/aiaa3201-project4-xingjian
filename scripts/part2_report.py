@@ -24,21 +24,22 @@ def load(path):
 
 def pose_common(poses):
     if not all(poses):
-        return [], [None, None]
+        return [], [None, None], "Missing aligned pose output"
     positions = [{p["name"]: p for p in pose["trajectory"]} for pose in poses]
     names = sorted(positions[0].keys() & positions[1].keys())
     if len(names) < 3:
-        return names, [None, None]
+        return names, [None, None], "Fewer than three common registered cameras"
     rmses = []
     for points in positions:
         estimated = np.array([points[n]["estimated"] for n in names])
         reference = np.array([points[n]["reference"] for n in names])
-        if min(np.linalg.matrix_rank(x-x.mean(0), tol=1e-7) for x in (estimated, reference)) < 2:
-            return names, [None, None]
+        singular = [np.linalg.svd(x-x.mean(0), compute_uv=False) for x in (estimated, reference)]
+        if any(s[0] <= 1e-7 or s[1] / s[0] < 1e-3 for s in singular):
+            return names, [None, None], "Common centers are coincident or nearly collinear"
         scale, rot, translation, _ = align_sim3(estimated, reference)
         aligned = scale * estimated @ rot.T + translation
         rmses.append(float(np.sqrt(np.mean(np.sum((aligned-reference)**2, axis=1)))))
-    return names, rmses
+    return names, rmses, None
 
 
 def geometry(split, runs, poses, output):
@@ -86,7 +87,7 @@ def main():
         manifest = load(split / "split.json")
         scene = manifest["scene"]
         poses = [load(run / "pose.json") for run in runs]
-        common, common_ate = pose_common(poses)
+        common, common_ate, common_reason = pose_common(poses)
         scores = []
         for i, (mode, run) in enumerate(zip(("full", "sparse"), runs)):
             train = load(run / "smoke_summary.json")
@@ -114,6 +115,7 @@ def main():
                 "ate_all_registered": poses[i].get("ate_rmse"),
                 "common_registered_count": len(common),
                 "ate_common_registered": common_ate[i],
+                "ate_common_unavailable_reason": common_reason,
                 "reconstruction_seconds": train.get("wall_seconds_including_initialization", diag.get("attempt_seconds")),
                 "peak_allocated_gib": train.get("torch_peak_allocated_gib", diag.get("peak_allocated_gib")),
                 "peak_reserved_gib": train.get("torch_peak_reserved_gib", diag.get("peak_reserved_gib")),
@@ -127,7 +129,12 @@ def main():
             writer.writerow(["name", *(f"{m}_{k}" for m in ("full", "sparse") for k in METRICS)])
             for name in manifest["test"]:
                 writer.writerow([name, *(s.get(name, {}).get(k) for s in scores for k in METRICS)])
-        (args.output / f"{scene}_common_cameras.json").write_text(json.dumps(common, indent=2) + "\n")
+        common_report = {"fit_and_score_frames": common, "count": len(common),
+                         "unavailable_reason": common_reason,
+                         "alignment": "Separate positive Sim(3) fitted and scored on the same common centers",
+                         "degeneracy": "At least three centers, leading singular value > 1e-7, second/first >= 1e-3",
+                         "small_sample_caveat": "Three or few centers constrain and score the same fit"}
+        (args.output / f"{scene}_common_cameras.json").write_text(json.dumps(common_report, indent=2) + "\n")
         width, height = manifest["image_size"]
         panel = Image.new("RGB", (3*width, 3*(height+22)), (24, 24, 24))
         draw = ImageDraw.Draw(panel)
