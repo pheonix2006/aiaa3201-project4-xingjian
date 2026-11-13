@@ -13,7 +13,7 @@ source = (root / "baseline/teammate/smoke_driver.py").read_text()
 source = source.replace("root = Path('/hpc/home/aiaa3201_001/aiaa3201_phase2')", f"root = Path({str(root)!r})")
 source = source.replace("os.chdir(root / 'src/i3dgs')", "os.chdir(out_dir)")
 source = source.replace("start = time.perf_counter()", "install_diagnostics(ReconstructionTask)\nstart = time.perf_counter()")
-source = source.replace("'gpu': torch.cuda.get_device_name(0)", "'torch_peak_reserved_gib':torch.cuda.max_memory_reserved()/1024**3,\n          'gpu': torch.cuda.get_device_name(0)")
+source = source.replace("'gpu':torch.cuda.get_device_name(0)", "'torch_peak_reserved_gib':torch.cuda.max_memory_reserved()/1024**3,\n          'gpu': torch.cuda.get_device_name(0)")
 events = {"bootstrap": [], "incremental_outcomes": {}, "status": "failed"}
 counts = Counter()
 state = {}
