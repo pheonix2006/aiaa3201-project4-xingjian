@@ -1,0 +1,49 @@
+{
+  "scope": "Re10k-1, identical 64 train views, 2000 steps, fixed 35 content-disjoint heldout",
+  "jobs": [
+    28428,
+    28476
+  ],
+  "rows": [
+    {
+      "scene": "Re10k-1",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 48.82437064126134,
+      "train_seconds": 18.47293085884303,
+      "train_peak_allocated_gib": 0.1387157440185547,
+      "train_peak_reserved_gib": 0.212890625,
+      "init_peak_allocated_gib": null,
+      "total_compute_seconds": 73.46757857548073,
+      "ate_rmse_reference_units": 0.010604881391875091,
+      "rotation_median_deg": 2.447951667034906,
+      "psnr": 13.897886142445627,
+      "ssim": 0.4485299987452371,
+      "lpips_vgg": 0.319196264232908,
+      "black_pixel_fraction": 0.0
+    },
+    {
+      "scene": "Re10k-1",
+      "initialization": "vggt",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 25.466282106935978,
+      "train_seconds": 17.788228808902204,
+      "train_peak_allocated_gib": 0.3590884208679199,
+      "train_peak_reserved_gib": 0.59765625,
+      "init_peak_allocated_gib": 9.69290018081665,
+      "total_compute_seconds": 46.82594267372042,
+      "ate_rmse_reference_units": 0.040747039139550176,
+      "rotation_median_deg": 4.789788533068122,
+      "psnr": 10.774551332106837,
+      "ssim": 0.3101012510912759,
+      "lpips_vgg": 0.5853872605732509,
+      "black_pixel_fraction": 0.008482578822544643
+    }
+  ]
+}
