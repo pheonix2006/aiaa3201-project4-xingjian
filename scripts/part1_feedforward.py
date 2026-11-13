@@ -47,6 +47,7 @@ def predict(method, checkpoint, paths, resolution):
         patch = 14
     else:
         from vggt_omega.models import VGGTOmega
+        from vggt_omega.utils.load_fn import load_and_preprocess_images
         from vggt_omega.utils.pose_enc import encoding_to_camera as decode
         model = VGGTOmega()
         patch = 16
@@ -57,14 +58,24 @@ def predict(method, checkpoint, paths, resolution):
         width, height = image.size
     longest = max(width, height)
     size = tuple(max(patch, patch * round(x * resolution / longest / patch)) for x in (width, height))
-    rgb = []
     for path in paths:
         with Image.open(path) as image:
             if image.size != (width, height):
                 raise ValueError("Expected constant input image dimensions")
-            rgb.append(np.array(image.convert("RGB").resize(size, Image.Resampling.BICUBIC)))
-    rgb = np.stack(rgb)
-    inputs = torch.from_numpy(rgb).permute(0, 3, 1, 2).float().div_(255).cuda()
+    if method == "vggt-omega":
+        if resolution != 416 or not .5 <= height / width <= 2:
+            raise ValueError("Omega reproduction requires 416 and uncropped camera coordinates")
+        inputs = load_and_preprocess_images(paths, image_resolution=416, mode="balanced")
+        size = (inputs.shape[-1], inputs.shape[-2])
+        rgb = inputs.permute(0, 2, 3, 1).mul(255).round().byte().numpy()
+        inputs = inputs.cuda()
+    else:
+        rgb = []
+        for path in paths:
+            with Image.open(path) as image:
+                rgb.append(np.array(image.convert("RGB").resize(size, Image.Resampling.BICUBIC)))
+        rgb = np.stack(rgb)
+        inputs = torch.from_numpy(rgb).permute(0, 3, 1, 2).float().div_(255).cuda()
     checkpoint_state = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)
     model.load_state_dict(checkpoint_state, strict=True, assign=True)
     del checkpoint_state
@@ -183,9 +194,11 @@ def main():
         "method": args.method, "seed": 0, "input_count": len(names), "registered": names,
         "init_seconds": perf_counter() - started, "forward_seconds": forward,
         "input_size": list(size), "inference_size": [rgb.shape[2], rgb.shape[1]],
-        "preprocessing": ("DA3 upper_bound_resize, saddle_balanced, camera decoder, no pose inputs"
-                          if args.method == "da3-base" else
-                          "Aspect-preserving bicubic with rounding to model patch multiple, no crop/pad"),
+        "preprocessing": {
+            "da3-base": "DA3 upper_bound_resize, saddle_balanced, camera decoder, no pose inputs",
+            "vggt-omega": "Official Omega load_and_preprocess_images, balanced mode, image_resolution=416",
+            "vggt": "Aspect-preserving bicubic with rounding to model patch multiple, no crop/pad",
+        }[args.method],
         "point_count": count, "point_policy": "Uniform per view over upper half of finite depth confidence",
         "checkpoint": str(args.checkpoint.resolve()), "code_revision": revision,
         "peak_allocated_GiB": torch.cuda.max_memory_allocated() / 2**30,

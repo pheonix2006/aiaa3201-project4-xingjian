@@ -47,6 +47,9 @@ def main():
             "train_peak_reserved_gib": train["peak_reserved_GiB"],
             "init_peak_allocated_gib": init.get("peak_allocated_GiB"),
             "init_peak_reserved_gib": init.get("peak_reserved_GiB"),
+            "eval_seconds": test.get("eval_seconds"),
+            "eval_peak_allocated_gib": test.get("peak_allocated_GiB"),
+            "eval_peak_reserved_gib": test.get("peak_reserved_GiB"),
             "total_compute_seconds": total["total_compute_seconds_excluding_queue_and_setup"],
             "ate_rmse_reference_units": pose["ate_rmse"], "rotation_median_deg": pose["rotation_median_deg"],
             **test["means"], "run": str(run.resolve()),
@@ -74,21 +77,31 @@ def main():
             methods = ["COLMAP", *(name for name in scores if name != "COLMAP")]
             header = ["name"] + [f"{m}_{k}" for m in methods for k in metrics]
             header += [f"{m}_minus_COLMAP_{k}" for m in methods[1:] for k in metrics]
+            omega_pair = "vggt-omega" in scores and "vggt" in scores
+            if omega_pair:
+                header += [f"vggt-omega_minus_vggt_{k}" for k in metrics]
             comparisons = {}
             with (args.output / f"{scene}_per_view.csv").open("w", newline="") as handle:
                 writer = csv.writer(handle)
                 writer.writerow(header)
                 for name in split["test"]:
-                    writer.writerow([name] + [scores[m][name][k] for m in methods for k in metrics]
-                                    + [scores[m][name][k] - scores["COLMAP"][name][k]
-                                       for m in methods[1:] for k in metrics])
-            for method in methods[1:]:
-                diffs = {k: [scores[method][name][k] - scores["COLMAP"][name][k]
+                    values = [name] + [scores[m][name][k] for m in methods for k in metrics]
+                    values += [scores[m][name][k] - scores["COLMAP"][name][k]
+                               for m in methods[1:] for k in metrics]
+                    if omega_pair:
+                        values += [scores["vggt-omega"][name][k] - scores["vggt"][name][k] for k in metrics]
+                    writer.writerow(values)
+            pairs = [(method, "COLMAP") for method in methods[1:]]
+            if omega_pair:
+                pairs.append(("vggt-omega", "vggt"))
+            for method, baseline in pairs:
+                diffs = {k: [scores[method][name][k] - scores[baseline][name][k]
                              for name in split["test"]] for k in metrics}
-                comparisons[method] = {
+                key = method if baseline == "COLMAP" else f"{method}_vs_{baseline}"
+                comparisons[key] = {
                     "heldout_count": len(split["test"]),
-                    "mean_delta_vs_colmap": {k: mean(v) for k, v in diffs.items()},
-                    "better_count_vs_colmap": {
+                    f"mean_delta_vs_{baseline.lower()}": {k: mean(v) for k, v in diffs.items()},
+                    f"better_count_vs_{baseline.lower()}": {
                         k: sum(d < 0 if k == "lpips_vgg" else d > 0 for d in v) for k, v in diffs.items()
                     },
                 }

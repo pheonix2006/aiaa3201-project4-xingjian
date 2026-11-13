@@ -36,3 +36,14 @@ jsub -q gpu -n 4 -gpgpu 1 -W 45 -cwd "$PWD" -o "$PWD/logs/vggt_%J.out" -e "$PWD/
 ```
 
 有官方复现权重后，把命令中的方法改为 `vggt-omega`，权重改为官方 `vggt_omega_1b_416_reproduce.pt`，推理最长边改为 416，并使用两个新的输出目录。训练预算和测试集由共同脚本固定。当前推理转换通过独立格式预检，模型整条链路仍以实际作业结果为准。场景内各方法以相同数据划分和步数比较，训练损失会保留为曲线，不代替固定保留图指标。
+
+### VGGT-Ω 416 复现权重
+
+`bash scripts/download_omega416.sh` 从 ModelScope 公开镜像的固定文件版本续传并核对字节数和 SHA256。来源与许可见 `provenance/omega416_modelscope.json`。镜像的发布者身份及与 Hugging Face 受限文件的逐字节一致性未独立确认。运行时采用上游固定提交和官方 `balanced` 416 预处理，以 `weights_only=True` 严格加载 state dict。以实际尺寸为准，方形图为 416×416，Waymo 为 512×336。
+
+```bash
+jsub -q gpu -n 4 -gpgpu 1 -W 25 -cwd "$PWD" -o "$PWD/logs/omega416_%J.out" -e "$PWD/logs/omega416_%J.err" \
+  bash "$PWD/scripts/run_omega416.sh" Re10k-1 v1
+```
+
+首组完整验证后可用同一命令分别运行 Waymo-405841 和 Dl3dv-2。每次使用新 tag。三组完成后，`bash scripts/report_omega416.sh <新结果目录> <室内tag> <Waymotag> <Dl3dvtag>` 生成四方法总表、逐图差值和曲线。保留视角仅用于评价，训练、随机种子及预算沿用既有对照。

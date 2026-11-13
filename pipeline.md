@@ -41,3 +41,7 @@ Part 2 六组全部完成。Re10k-1、Waymo、Dl3dv-2 全量／稀疏 PSNR 分�
 28609 复评保留原 Waymo 稀疏模型，矩阵自检通过，原版渲染与显式投影平均 RGB 差 6.18e-8。28612/28613 保留原跟踪和训练配置，缓冲加载后完成重建和评分。六组 198 张 PNG 全部解码核验，汇总、逐图、同视角和最差 PSNR 图、几何与姿态诊断见 `results/part2_full_sparse_clean_v1`。本轮集群作业全部退出。后续若获得官方 VGGT-Ω 权重，可按相同 Part 1 协议单独补测。
 
 Part 2 另有三张几何近景图，位于 `results/part2_geometry_closeups_v2`。每个场景的两组共用参考轨迹 PCA 平面和坐标范围，参考轨迹包围框四边各加最长投影跨度的 75%。图与 JSON 记录落在显示范围外的采样点数及比例。原全范围图保留于 `results/part2_full_sparse_clean_v1`。
+
+### VGGT-Ω 复现权重补测
+
+11/13 确认 ModelScope 公开镜像发布了同名 416 复现权重，镜像文件版本和 SHA256 见 `provenance/omega416_modelscope.json`。其许可证与上游源码一致。下载日志和原始元数据保存在 `runs/deps/omega416`、`logs/omega416_download.log`。官方加载器实际输入为 Re10k-1 / Dl3dv-2 416×416，Waymo 512×336；每组仍使用冻结的 64 张训练图、2,000 步和 35/25/39 张保留图。
