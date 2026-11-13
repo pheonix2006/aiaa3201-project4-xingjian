@@ -1,0 +1,70 @@
+{
+  "scope": "64 train views per scene, 2000 steps, frozen content-disjoint holdout",
+  "jobs": [
+    28428,
+    28451,
+    28452
+  ],
+  "rows": [
+    {
+      "scene": "Re10k-1",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 35.0,
+      "steps": 2000.0,
+      "init_seconds": 48.82437064126134,
+      "train_seconds": 18.47293085884303,
+      "train_peak_allocated_gib": 0.1387157440185547,
+      "train_peak_reserved_gib": 0.212890625,
+      "init_peak_allocated_gib": null,
+      "total_compute_seconds": 73.46757857548073,
+      "ate_rmse_reference_units": 0.010604881391875091,
+      "rotation_median_deg": 2.447951667034906,
+      "psnr": 13.897886142445627,
+      "ssim": 0.4485299987452371,
+      "lpips_vgg": 0.319196264232908,
+      "black_pixel_fraction": 0.0
+    },
+    {
+      "scene": "Waymo-405841",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 25.0,
+      "steps": 2000.0,
+      "init_seconds": 64.41704301163554,
+      "train_seconds": 15.209480681922287,
+      "train_peak_allocated_gib": 0.11099672317504883,
+      "train_peak_reserved_gib": 0.15234375,
+      "init_peak_allocated_gib": null,
+      "total_compute_seconds": 83.04704845696688,
+      "ate_rmse_reference_units": 0.6202823048175607,
+      "rotation_median_deg": 2.519559885588218,
+      "psnr": 16.31012650088544,
+      "ssim": 0.5092743241786957,
+      "lpips_vgg": 0.5188129007816314,
+      "black_pixel_fraction": 1.6682943096384408e-05
+    },
+    {
+      "scene": "Dl3dv-2",
+      "initialization": "COLMAP",
+      "input_count": 64.0,
+      "registered": 64.0,
+      "test_count": 39.0,
+      "steps": 2000.0,
+      "init_seconds": 14.79127537086606,
+      "train_seconds": 12.536321667023003,
+      "train_peak_allocated_gib": 0.11096477508544922,
+      "train_peak_reserved_gib": 0.150390625,
+      "init_peak_allocated_gib": null,
+      "total_compute_seconds": 30.637324353680015,
+      "ate_rmse_reference_units": 0.00975028825094279,
+      "rotation_median_deg": 0.1644437661915225,
+      "psnr": 25.11812642201612,
+      "ssim": 0.8323304439202334,
+      "lpips_vgg": 0.2501049595765578,
+      "black_pixel_fraction": 3.638634314903846e-05
+    }
+  ]
+}
