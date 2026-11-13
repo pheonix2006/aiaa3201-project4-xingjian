@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 import sys
 from time import perf_counter
 
@@ -12,10 +11,32 @@ from scipy.spatial.transform import Rotation
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
+REVISIONS = {
+    "vggt": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+    "vggt-omega": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+}
+
+
+def source_revision(model_root, method):
+    git_dir = model_root / ".git"
+    head = (git_dir / "HEAD").read_text().strip()
+    if head.startswith("ref: "):
+        ref = head.removeprefix("ref: ")
+        loose = git_dir / ref
+        if loose.is_file():
+            head = loose.read_text().strip()
+        else:
+            entries = (line.split() for line in (git_dir / "packed-refs").read_text().splitlines()
+                       if line and not line.startswith(("#", "^")))
+            head = next(sha for sha, name in entries if name == ref)
+    if head != REVISIONS[method]:
+        raise ValueError(f"Unexpected {method} source revision: {head}")
+    return head
 
 
 def predict(method, checkpoint, paths, resolution):
     model_root = ROOT / "src" / method
+    version = source_revision(model_root, method)
     sys.path.insert(0, str(model_root))
     if method == "vggt":
         from vggt.models.vggt import VGGT
@@ -64,7 +85,6 @@ def predict(method, checkpoint, paths, resolution):
     depth = result["depth"][0].float().cpu().numpy().reshape(len(paths), size[1], size[0])
     confidence = result["depth_conf"][0].float().cpu().numpy().reshape(depth.shape)
     e, k = extrinsics[0].float().cpu().numpy(), intrinsics[0].float().cpu().numpy()
-    version = subprocess.check_output(["git", "-C", str(model_root), "rev-parse", "HEAD"], text=True).strip()
     return e, k, depth, confidence, rgb, (width, height), version, forward_seconds
 
 
