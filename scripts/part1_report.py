@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from statistics import mean
 
 import matplotlib
 matplotlib.use("Agg")
@@ -39,10 +40,13 @@ def main():
             "scene": split["scene"], "initialization": method, "input_count": len(split["train"]),
             "registered": pose["num_registered"], "test_count": test["test_count"],
             "steps": total["iterations"], "init_seconds": init["init_seconds"],
+            "init_device": init.get("gpu", f"CPU ({init.get('threads', '?')} threads)"),
+            "init_point_count": init["point_count"], "init_forward_seconds": init.get("forward_seconds"),
             "train_seconds": train["train_seconds"],
             "train_peak_allocated_gib": train["peak_allocated_GiB"],
             "train_peak_reserved_gib": train["peak_reserved_GiB"],
             "init_peak_allocated_gib": init.get("peak_allocated_GiB"),
+            "init_peak_reserved_gib": init.get("peak_reserved_GiB"),
             "total_compute_seconds": total["total_compute_seconds_excluding_queue_and_setup"],
             "ate_rmse_reference_units": pose["ate_rmse"], "rotation_median_deg": pose["rotation_median_deg"],
             **test["means"], "run": str(run.resolve()),
@@ -59,6 +63,36 @@ def main():
         if any(e[3]["test"] != split["test"] or e[3]["train"] != split["train"]
                or e[0]["steps"] != selected[0][0]["steps"] for e in selected):
             raise ValueError(f"Unmatched inputs or budget for {scene}")
+        scores = {}
+        for row, run, _, _ in selected:
+            views = load(run / "heldout.json")["views"]
+            if [v["name"] for v in views] != split["test"]:
+                raise ValueError(f"Unexpected held-out views for {run}")
+            scores[row["initialization"]] = {v["name"]: v for v in views}
+        if "COLMAP" in scores and len(scores) > 1:
+            metrics = ("psnr", "ssim", "lpips_vgg")
+            methods = ["COLMAP", *(name for name in scores if name != "COLMAP")]
+            header = ["name"] + [f"{m}_{k}" for m in methods for k in metrics]
+            header += [f"{m}_minus_COLMAP_{k}" for m in methods[1:] for k in metrics]
+            comparisons = {}
+            with (args.output / f"{scene}_per_view.csv").open("w", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(header)
+                for name in split["test"]:
+                    writer.writerow([name] + [scores[m][name][k] for m in methods for k in metrics]
+                                    + [scores[m][name][k] - scores["COLMAP"][name][k]
+                                       for m in methods[1:] for k in metrics])
+            for method in methods[1:]:
+                diffs = {k: [scores[method][name][k] - scores["COLMAP"][name][k]
+                             for name in split["test"]] for k in metrics}
+                comparisons[method] = {
+                    "heldout_count": len(split["test"]),
+                    "mean_delta_vs_colmap": {k: mean(v) for k, v in diffs.items()},
+                    "better_count_vs_colmap": {
+                        k: sum(d < 0 if k == "lpips_vgg" else d > 0 for d in v) for k, v in diffs.items()
+                    },
+                }
+            (args.output / f"{scene}_paired_summary.json").write_text(json.dumps(comparisons, indent=2) + "\n")
         n = len(split["test"])
         names = [split["test"][(n - 1) * i // 2] for i in range(3)]
         width, height = split["image_size"]
