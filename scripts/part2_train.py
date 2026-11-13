@@ -4,6 +4,8 @@ from pathlib import Path
 import sys
 from time import perf_counter
 from collections import Counter
+import faulthandler
+from io import BytesIO
 
 root = Path(__file__).resolve().parents[1]
 run = Path(sys.argv[sys.argv.index("-m") + 1])
@@ -20,6 +22,15 @@ state = {}
 def install_diagnostics(task):
     import torch
 
+    original_jit_load = torch.jit.load
+
+    def buffered_jit_load(file, *args, **kwargs):
+        if isinstance(file, (str, Path)) and str(file).startswith("models/cache/"):
+            print(f"Reading model cache {file}", flush=True)
+            file = BytesIO(Path(file).read_bytes())
+        return original_jit_load(file, *args, **kwargs)
+
+    torch.jit.load = buffered_jit_load
     torch.cuda.reset_peak_memory_stats()
     state["started"] = perf_counter()
     original_init = task.__init__
@@ -49,6 +60,7 @@ def install_diagnostics(task):
 
 
 try:
+    faulthandler.dump_traceback_later(90, repeat=True)
     exec(compile(source, "personal_smoke_driver.py", "exec"),
          {"__name__": "__main__", "out_dir": run, "install_diagnostics": install_diagnostics})
     events["status"] = "completed"
@@ -56,6 +68,7 @@ except BaseException as exc:
     events["error"] = f"{type(exc).__name__}: {exc}"
     raise
 finally:
+    faulthandler.cancel_dump_traceback_later()
     if "started" in state:
         import torch
 

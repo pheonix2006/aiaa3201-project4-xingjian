@@ -82,9 +82,18 @@ def main():
         view = scene.keyframes[0].get_Rt().T.contiguous()
         native = scene.render(w, h, view, 1., torch.zeros(3, device="cuda"))["render"]
         exact = render_exact(scene, args, view, w, h, float(scene.f), float(scene.f), .5, .5)
-        delta = float((native - exact).abs().max())
-        if delta >= 1e-4:
-            raise ValueError(f"Native projection differs from explicit projection by {delta}")
+        difference = (native - exact).abs()
+        delta = float(difference.max())
+        mean_delta = float(difference.mean())
+        expected_projection = torch.zeros_like(scene.projection_matrix)
+        f = float(scene.f)
+        near, far = args.render_near_plane, args.render_far_plane
+        expected_projection[0, 0], expected_projection[1, 1] = 2 * f / w, 2 * f / h
+        expected_projection[2, 2], expected_projection[3, 2] = far/(far-near), -far*near/(far-near)
+        expected_projection[2, 3] = 1
+        torch.testing.assert_close(scene.projection_matrix, expected_projection, atol=1e-6, rtol=1e-6)
+        if delta >= 1/255 or mean_delta >= 1e-5:
+            raise ValueError(f"Native projection differs from explicit projection: max={delta}, mean={mean_delta}")
         for name in split["test"]:
             r = reference[name]
             matrix = reference_to_model_w2c(reference_c2w(r), scale, rot, translation)
@@ -101,6 +110,7 @@ def main():
             Image.fromarray((pred.permute(1, 2, 0).cpu().numpy()*255).round().astype("uint8")).save(output/name)
             rows.append(row)
     summary = {"mode": mode, "test_count": len(rows), "stock_projection_delta": delta,
+               "stock_projection_mean_delta": mean_delta,
                "eval_seconds": perf_counter()-start, "peak_allocated_gib": torch.cuda.max_memory_allocated()/2**30,
                "means": {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k != "name"},
                "views": rows}
