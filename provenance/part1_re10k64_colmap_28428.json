@@ -1,0 +1,22 @@
+{
+  "job_id": 28428,
+  "scope": "64 training frames, fixed content-disjoint held-out set",
+  "summary": {
+    "scene": "Re10k-1",
+    "initialization": "COLMAP",
+    "input_count": 64.0,
+    "registered": 64.0,
+    "test_count": 35.0,
+    "steps": 2000.0,
+    "init_seconds": 48.82437064126134,
+    "train_seconds": 18.47293085884303,
+    "train_peak_allocated_gib": 0.1387157440185547,
+    "train_peak_reserved_gib": 0.212890625,
+    "total_compute_seconds": 73.46757857548073,
+    "ate_rmse_reference_units": 0.010604881391875091,
+    "rotation_median_deg": 2.447951667034906,
+    "psnr": 13.897886142445627,
+    "ssim": 0.4485299987452371,
+    "lpips_vgg": 0.319196264232908
+  }
+}
