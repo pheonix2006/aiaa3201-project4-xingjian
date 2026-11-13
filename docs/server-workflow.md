@@ -20,3 +20,5 @@ GitHub推送在本机进行；服务器不保存GitHub令牌。通过git bundle�
 本机Codex App配置已添加hpc001-mr-codex与个人目录，保留原配置备份；当前运行实例尚未重新加载，侧栏注册尚未验证。可在合适时机重新打开App后检查，不自动中断其他会话。
 
 私人仓库：https://github.com/pheonix2006/aiaa3201-project4-xingjian 。服务器源码为独立副本；data/models/envs/cache为共享链接。
+
+11/13 个人 SSH 代理使用服务器 127.0.0.1:17898 转发至本机 127.0.0.1:7897。本机恢复脚本位于 C:/Users/MR/.ssh/Start-HpcCodexProxy.ps1。代理中断后先保留断点文件，再从新端口续传。
