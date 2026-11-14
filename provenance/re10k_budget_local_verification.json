@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "A30": 35,
+    "B30": 35,
+    "B2000": 35,
+    "C-native": 35,
+    "C2000": 35
+  },
+  "finite_metrics": true,
+  "matched_35_names": true,
+  "means_recomputed": true,
+  "summary_images_decode": "passed",
+  "server_job": 29553,
+  "server_job_state": "DONE",
+  "results_archive_sha256": "2935c0502a1664938752cd3fde7c4d5040a260ddc8fd11a686af752430547c61",
+  "git_bundle_sha256": "a57fbfe5fa9a7dc984178d78a44d6332465f6727adf3fb03cde4ae2b892c2f34",
+  "reference_comparison_sha256": "2dd556357fdb6b08e7aa0571135b7d09e7f4a443d6ccd81d0991d437498d57d9"
+}
