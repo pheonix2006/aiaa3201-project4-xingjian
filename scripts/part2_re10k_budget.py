@@ -248,10 +248,13 @@ def main():
     output = Path(args.model_path)
     prereg = json.loads((output.parent / "preregistration.json").read_text())
     project = Path(__file__).resolve().parents[1]
-    baseline = json.loads((project / prereg["A"]["run"] / "arguments.json").read_text())
-    assert {k: v for k, v in vars(args).items() if k != "model_path"} == {
-        k: v for k, v in baseline.items() if k != "model_path"
-    }
+    if prereg["A"] is not None:
+        baseline = json.loads((project / prereg["A"]["run"] / "arguments.json").read_text())
+        assert {k: v for k, v in vars(args).items() if k != "model_path"} == {
+            k: v for k, v in baseline.items() if k != "model_path"
+        }
+    else:
+        assert arm == "S" and prereg["scene"] == "TnT-truck"
     write_json(output / "arguments.json", vars(args))
     os.chdir(output)
     socket.setdefaulttimeout(20)

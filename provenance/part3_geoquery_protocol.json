@@ -46,7 +46,8 @@
     "low_res_only": true,
     "prompt": "remove degradation",
     "upstream_diffusion_dtype": "float32",
-    "public_sd_turbo_assets": "official fp16 safetensors converted to float32 on load"
+    "public_sd_turbo_assets": "official fp16 safetensors converted to float32 on load",
+    "geoquery_checkpoint_storage_dtype": "bfloat16 (810 supplied tensors); copied into float32 module parameters before forward"
   },
   "depth": "camera Z approximated by alpha divided by rasterized accumulated inverse Z; zero below alpha threshold",
   "alpha_min": 0.75,
@@ -94,5 +95,14 @@
   "pre_pilot_review_amendment": {
     "timestamp": "2026-11-14T18:52:07+08:00",
     "change": "Separate occluded and contradicted depth from unknown before assigning confidence. Internal source review, no scene or holdout outcomes used."
-  }
+  },
+  "development_log": [
+    {
+      "job": 29586,
+      "status": "exit before scene generation",
+      "reason": "GPU synthetic correspondence check applied tolerance for exact projection to upstream softsplat normalization.",
+      "revision": "0.05-pixel allowance follows the upstream exp(-10)/(exp(-10)+1e-7) numerical bias. Report measured values and retain all training/evaluation parameters.",
+      "retry_job": 29611
+    }
+  ]
 }

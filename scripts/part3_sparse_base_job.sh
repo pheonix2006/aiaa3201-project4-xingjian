@@ -3,7 +3,7 @@ set -euo pipefail
 project=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 scene=${1:?Scene identifier}
 run=${2:?New Part 3 run directory}
-baseline=${3:?Existing old sparse Part 2 run}
+baseline=${3:?Existing old sparse Part 2 run or none}
 [[ "$run" == "$project/runs/"* ]]
 mkdir "$run"
 split="$project/runs/part2_${scene}_split_v1"
@@ -18,7 +18,7 @@ payload = (split / "split.json").read_bytes()
 manifest = json.loads(payload)
 protocol = {"scene": manifest["scene"], "input_count": len(manifest["sparse"]),
             "input_image_size": manifest["image_size"], "split_sha256": hashlib.sha256(payload).hexdigest(),
-            "A": {"run": str(baseline)}, "native_iteration_block": 30,
+            "A": {"run": str(baseline)} if baseline != Path("none") else None, "native_iteration_block": 30,
             "sparse_baseline_total_gaussian_updates": 2000, "seed": 0}
 (run / "preregistration.json").write_text(json.dumps(protocol, indent=2) + "\n")
 PY_SETUP

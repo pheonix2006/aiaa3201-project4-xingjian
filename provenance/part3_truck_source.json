@@ -1,0 +1,9 @@
+{
+  "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip",
+  "original_archive_bytes": 682628995,
+  "members": 253,
+  "range_start": 524655071,
+  "range_end_inclusive": 672693280,
+  "range_sha256": "dc7c89ae57cb1744501515192e8340a9d1de993b676f30be8efd0c5a938a4bfa",
+  "zip_crc_verified": true
+}
