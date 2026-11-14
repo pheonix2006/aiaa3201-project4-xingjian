@@ -1,0 +1,302 @@
+{
+  "trained_with_rgb_count": 4,
+  "unregistered": [
+    "00061.png",
+    "00091.png",
+    "00181.png"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "updated_virtual_renders": 3,
+      "coverage_changes": [
+        {
+          "name": "view_000",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        },
+        {
+          "name": "view_001",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        },
+        {
+          "name": "view_002",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        }
+      ],
+      "generation": {
+        "gpu": "NVIDIA A30",
+        "load_seconds": 7.961391641758382,
+        "process_seconds": 11.458853852935135,
+        "allocated_gib": 5.696296691894531,
+        "reserved_gib": 6.216796875,
+        "views": [
+          {
+            "name": "view_000",
+            "forward_seconds": 1.2569103240966797,
+            "mean_abs_rgb_change": 0.02631058038449755,
+            "seed": 1001,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.933349609375
+          },
+          {
+            "name": "view_001",
+            "forward_seconds": 0.16565227508544922,
+            "mean_abs_rgb_change": 0.030132000119078392,
+            "seed": 1002,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.9712677001953125
+          },
+          {
+            "name": "view_002",
+            "forward_seconds": 0.1636512279510498,
+            "mean_abs_rgb_change": 0.026007538215786802,
+            "seed": 1003,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.9391326904296875
+          }
+        ],
+        "window_size": 3,
+        "low_res_only": true,
+        "cuPy_synthetic_plane_check": {
+          "identity_error_pixels": 0.015385150909423828,
+          "shift_error_pixels": 0.017582416534423828,
+          "shifted_valid_fraction": 0.9583333730697632
+        },
+        "exact_keys_and_values_loaded": {
+          "state_dict_geo_modules": 34,
+          "state_dict_unet": 686,
+          "state_dict_vae": 90
+        },
+        "attention_slicing": false
+      },
+      "reconstruction": {
+        "arm": "weighted",
+        "updates": 20,
+        "draws": {
+          "real": {
+            "00241.png": 5,
+            "00211.png": 2,
+            "00001.png": 3,
+            "00121.png": 4
+          },
+          "pseudo": {
+            "view_002": 1,
+            "view_001": 2,
+            "view_000": 3
+          }
+        },
+        "confidence": [
+          {
+            "view": "view_000",
+            "projected_fraction": 1.0,
+            "depth_agreeing_fraction": 0.7333984375,
+            "unknown_fraction": 0.0,
+            "occluded_only_fraction": 0.2437896728515625,
+            "depth_conflict_fraction": 0.035125732421875,
+            "color_conflict_fraction": 0.062713623046875,
+            "accepted_fraction": 0.66009521484375,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.405641108751297
+          },
+          {
+            "view": "view_001",
+            "projected_fraction": 1.0,
+            "depth_agreeing_fraction": 0.9345703125,
+            "unknown_fraction": 0.0,
+            "occluded_only_fraction": 0.0250091552734375,
+            "depth_conflict_fraction": 0.062530517578125,
+            "color_conflict_fraction": 0.0457916259765625,
+            "accepted_fraction": 0.867889404296875,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.6515482664108276
+          },
+          {
+            "view": "view_002",
+            "projected_fraction": 0.9966583251953125,
+            "depth_agreeing_fraction": 0.97662353515625,
+            "unknown_fraction": 0.0033416748046875,
+            "occluded_only_fraction": 0.0093536376953125,
+            "depth_conflict_fraction": 0.017822265625,
+            "color_conflict_fraction": 0.0169830322265625,
+            "accepted_fraction": 0.9577484130859375,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.7550292611122131
+          }
+        ],
+        "loss_samples": [
+          {
+            "step": 1,
+            "loss": 0.10283640772104263,
+            "source": "real"
+          },
+          {
+            "step": 20,
+            "loss": 0.006332686636596918,
+            "source": "pseudo"
+          }
+        ],
+        "gaussian_nodes": 26886,
+        "mean_absolute_xyz_change": 0.00036472067586146295,
+        "mean_absolute_dc_change": 0.05745653808116913,
+        "seconds": 0.38468066323548555,
+        "peak_allocated_gib": 0.07061290740966797,
+        "peak_reserved_gib": 0.533203125
+      }
+    },
+    {
+      "round": 2,
+      "updated_virtual_renders": 3,
+      "coverage_changes": [
+        {
+          "name": "view_000",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        },
+        {
+          "name": "view_001",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        },
+        {
+          "name": "view_002",
+          "delta_low_alpha_fraction": 0.0,
+          "delta_zero_alpha_fraction": 0.0
+        }
+      ],
+      "generation": {
+        "gpu": "NVIDIA A30",
+        "load_seconds": 7.637022729031742,
+        "process_seconds": 10.580618514679372,
+        "allocated_gib": 5.696296691894531,
+        "reserved_gib": 6.216796875,
+        "views": [
+          {
+            "name": "view_000",
+            "forward_seconds": 0.651148796081543,
+            "mean_abs_rgb_change": 0.037254621468338314,
+            "seed": 1002,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.951812744140625
+          },
+          {
+            "name": "view_001",
+            "forward_seconds": 0.17321467399597168,
+            "mean_abs_rgb_change": 0.030670803668452245,
+            "seed": 1003,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.9718170166015625
+          },
+          {
+            "name": "view_002",
+            "forward_seconds": 0.16476225852966309,
+            "mean_abs_rgb_change": 0.02689208984375,
+            "seed": 1004,
+            "input_width": 256,
+            "input_height": 256,
+            "geoquery_correspondence_fraction": 0.9410552978515625
+          }
+        ],
+        "window_size": 3,
+        "low_res_only": true,
+        "cuPy_synthetic_plane_check": {
+          "identity_error_pixels": 0.015385150909423828,
+          "shift_error_pixels": 0.017582416534423828,
+          "shifted_valid_fraction": 0.9583333730697632
+        },
+        "exact_keys_and_values_loaded": {
+          "state_dict_geo_modules": 34,
+          "state_dict_unet": 686,
+          "state_dict_vae": 90
+        },
+        "attention_slicing": false
+      },
+      "reconstruction": {
+        "arm": "weighted",
+        "updates": 20,
+        "draws": {
+          "real": {
+            "00211.png": 2,
+            "00241.png": 7,
+            "00001.png": 2,
+            "00121.png": 3
+          },
+          "pseudo": {
+            "view_001": 2,
+            "view_000": 3,
+            "view_002": 1
+          }
+        },
+        "confidence": [
+          {
+            "view": "view_000",
+            "projected_fraction": 1.0,
+            "depth_agreeing_fraction": 0.7640228271484375,
+            "unknown_fraction": 0.0,
+            "occluded_only_fraction": 0.2108154296875,
+            "depth_conflict_fraction": 0.0338134765625,
+            "color_conflict_fraction": 0.064666748046875,
+            "accepted_fraction": 0.69140625,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.456773579120636
+          },
+          {
+            "view": "view_001",
+            "projected_fraction": 1.0,
+            "depth_agreeing_fraction": 0.942901611328125,
+            "unknown_fraction": 0.0,
+            "occluded_only_fraction": 0.0241851806640625,
+            "depth_conflict_fraction": 0.0595245361328125,
+            "color_conflict_fraction": 0.0568084716796875,
+            "accepted_fraction": 0.8603515625,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.6388009786605835
+          },
+          {
+            "view": "view_002",
+            "projected_fraction": 0.9958953857421875,
+            "depth_agreeing_fraction": 0.9810791015625,
+            "unknown_fraction": 0.0041046142578125,
+            "occluded_only_fraction": 0.0074462890625,
+            "depth_conflict_fraction": 0.01385498046875,
+            "color_conflict_fraction": 0.0243377685546875,
+            "accepted_fraction": 0.9550933837890625,
+            "low_alpha_positive_weight_fraction": 0.0,
+            "zero_alpha_positive_weight_fraction": 0.0,
+            "effective_pixel_fraction": 0.7498141527175903
+          }
+        ],
+        "loss_samples": [
+          {
+            "step": 1,
+            "loss": 0.036663081496953964,
+            "source": "real"
+          },
+          {
+            "step": 20,
+            "loss": 0.005029274616390467,
+            "source": "pseudo"
+          }
+        ],
+        "gaussian_nodes": 26886,
+        "mean_absolute_xyz_change": 0.00032527465373277664,
+        "mean_absolute_dc_change": 0.04383722320199013,
+        "seconds": 0.3674574578180909,
+        "peak_allocated_gib": 0.07023048400878906,
+        "peak_reserved_gib": 0.533203125
+      }
+    }
+  ]
+}

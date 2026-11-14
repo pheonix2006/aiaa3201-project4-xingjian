@@ -1,0 +1,60 @@
+{
+  "metrics_rows": 693,
+  "checkpoints": 21,
+  "finite_and_means_pass": true,
+  "paired_deltas_and_wins_pass": true,
+  "consistent_names_pass": true,
+  "decoded_summary_images": [
+    {
+      "name": "Dl3dv-2_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Dl3dv-2_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "metrics_by_round.png",
+      "size": [
+        1500,
+        1237
+      ]
+    },
+    {
+      "name": "Re10k-1_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Re10k-1_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "Waymo-405841_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Waymo-405841_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    }
+  ],
+  "raw_heldout_renders_not_in_local_archive": true,
+  "archive_sha256": "71a9d03cc69aac915bf54560b9b1b0ed233b0c922eb3b2e5f936c5d915e5fd4f"
+}

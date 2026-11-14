@@ -29,6 +29,7 @@ STYLES = {
 def inline(text):
     text = html.escape(text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
+    text = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<link href="\2" color="#126a83">\1</link>', text)
     return text
 
 def footer(canvas, doc):
@@ -41,7 +42,7 @@ def footer(canvas, doc):
     canvas.drawRightString(A4[0]-43, 25, str(doc.page))
     canvas.restoreState()
 
-def build(source=ROOT/'docs/阶段报告.md', output=ROOT/'output/pdf/题四实验与展示主线报告.pdf'):
+def build(source=ROOT/'docs/阶段报告.md', output=ROOT/'output/pdf/题四实验与展示主线报告.pdf', title='从照片到三维场景：初始化方法与稀疏观测的影响'):
     output.parent.mkdir(parents=True, exist_ok=True)
     lines = source.read_text(encoding='utf-8').splitlines()
     story=[]
@@ -88,7 +89,7 @@ def build(source=ROOT/'docs/阶段报告.md', output=ROOT/'output/pdf/题四实�
         elif line.startswith('### '): style='h3'; line=line[4:]
         elif line.startswith('- '): line='• '+line[2:]
         story.append(Paragraph(inline(line),STYLES[style]))
-    doc=SimpleDocTemplate(str(output),pagesize=A4,rightMargin=43,leftMargin=43,topMargin=43,bottomMargin=53,title='从照片到三维场景：初始化方法与稀疏观测的影响',author='Xingjian LI / Xiangnan GAO')
+    doc=SimpleDocTemplate(str(output),pagesize=A4,rightMargin=43,leftMargin=43,topMargin=43,bottomMargin=53,title=title,author='Xingjian LI / Xiangnan GAO')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     print(output)
 

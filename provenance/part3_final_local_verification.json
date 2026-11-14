@@ -1,0 +1,107 @@
+{
+  "metrics_rows": 917,
+  "checkpoints": 28,
+  "means_pairs_wins_finites_names_pass": true,
+  "decoded_summary_images": [
+    {
+      "name": "Dl3dv-2_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Dl3dv-2_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "Dl3dv-2_main_comparison.jpg",
+      "size": [
+        1425,
+        975
+      ]
+    },
+    {
+      "name": "metrics_by_round.png",
+      "size": [
+        1500,
+        1650
+      ]
+    },
+    {
+      "name": "pilot_training_feedback.jpg",
+      "size": [
+        1200,
+        1440
+      ]
+    },
+    {
+      "name": "Re10k-1_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Re10k-1_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "Re10k-1_main_comparison.jpg",
+      "size": [
+        1425,
+        975
+      ]
+    },
+    {
+      "name": "TnT-truck_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "TnT-truck_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "TnT-truck_main_comparison.jpg",
+      "size": [
+        1425,
+        975
+      ]
+    },
+    {
+      "name": "Waymo-405841_generation.jpg",
+      "size": [
+        810,
+        540
+      ]
+    },
+    {
+      "name": "Waymo-405841_heldout.jpg",
+      "size": [
+        1755,
+        756
+      ]
+    },
+    {
+      "name": "Waymo-405841_main_comparison.jpg",
+      "size": [
+        1425,
+        975
+      ]
+    }
+  ],
+  "raw_heldout_renders_not_in_local_archive": true,
+  "archive_sha256": "65ef1c39bb3342faeb025d685bb0c3a9ad46d0a5d7f81d82202d04de862222dd"
+}

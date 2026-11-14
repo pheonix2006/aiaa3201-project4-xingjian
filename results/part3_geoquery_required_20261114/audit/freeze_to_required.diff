@@ -1,0 +1,72 @@
+diff --git a/scripts/part2_eval.py b/scripts/part2_eval.py
+index a389585..43b260f 100644
+--- a/scripts/part2_eval.py
++++ b/scripts/part2_eval.py
+@@ -1,6 +1,7 @@
+ """Render frozen reference cameras from an independently trained i3dgs model."""
+ from io import BytesIO
+ import json
++import os
+ from pathlib import Path
+ import sys
+ from time import perf_counter
+@@ -77,7 +78,8 @@ def main():
+     args = get_args()
+     scene = SceneModel.from_scene(str(run), args)
+     lp = lpips.LPIPS(net="vgg", pnet_rand=True)
+-    trunk = (root / "runs/deps/vgg16_features.pt").read_bytes()
++    trunk_path = Path(os.environ.get("PART2_VGG_FEATURES", root / "runs/deps/vgg16_features.pt"))
++    trunk = trunk_path.read_bytes()
+     lp.net.load_state_dict(torch.load(BytesIO(trunk), map_location="cpu", weights_only=True), strict=True)
+     lp = lp.cuda().eval()
+     w, h = split["image_size"]
+diff --git a/scripts/part3_geoquery_job.sh b/scripts/part3_geoquery_job.sh
+index 9044e5a..3eda1bf 100644
+--- a/scripts/part3_geoquery_job.sh
++++ b/scripts/part3_geoquery_job.sh
+@@ -73,7 +73,11 @@ with weights.open("rb") as f:
+     if weights.stat().st_size != expected["compact_bytes"] or hashlib.file_digest(f, "sha256").hexdigest() != expected["compact_sha256"]:
+         raise SystemExit("The staged inference checkpoint failed verification")
+ PY_VERIFY
+-# LPIPS evaluation uses its existing weights path and offline protocol.
++# Use the exact Part 2 weights, staged once for all independent evaluations.
++if [[ "$stage" == frozen ]]; then
++    cp "$project/runs/deps/vgg16_features.pt" "$work/vgg16_features.pt"
++    export PART2_VGG_FEATURES="$work/vgg16_features.pt"
++fi
+ export PYTHONPATH="$project/src/i3dgs"
+ nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv
+ scene_step() {
+diff --git a/scripts/part3_scene.py b/scripts/part3_scene.py
+index 2015942..dff3773 100644
+--- a/scripts/part3_scene.py
++++ b/scripts/part3_scene.py
+@@ -222,6 +222,7 @@ def fit(args):
+     bg_rng = torch.Generator(device="cuda").manual_seed(args.seed)
+     draws = {"real": {}, "pseudo": {}}
+     losses = []
++    first_pseudo_gradient = None
+     for step in range(args.steps):
+         real_index = int(rng.integers(len(real)))
+         pseudo_index = int(rng.integers(max(1, len(pseudo))))
+@@ -244,6 +245,12 @@ def fit(args):
+             loss = ((1 - defaults.lambda_dssim) * l1.mean()
+                     + defaults.lambda_dssim * (1 - fused_ssim(prediction[None], target[None])))
+         loss.backward()
++        if use_pseudo and first_pseudo_gradient is None:
++            xyz_grad = scene.hierarchy.active_gaussians["xyz"]["val"].grad
++            dc_grad = scene.hierarchy.active_gaussians["f_dc"]["val"].grad
++            first_pseudo_gradient = {"step": step + 1, "xyz_l2": xyz_grad.norm().item(),
++                                     "f_dc_l2": dc_grad.norm().item(),
++                                     "visible_gaussians": pack["visibility_filter"].sum().item()}
+         optimizer.step(pack["visibility_filter"], initial_count)
+         if step in (0, args.steps - 1) or (step + 1) % 100 == 0:
+             losses.append({"step": step + 1, "loss": loss.detach().item(), "source": kind})
+@@ -259,6 +266,7 @@ def fit(args):
+     write_json(args.output / "metadata.json", metadata)
+     write_json(args.output / "fit.json", {"arm": args.arm, "updates": args.steps, "draws": draws,
+                "confidence": confidence_stats, "loss_samples": losses, "gaussian_nodes": initial_count,
++               "first_pseudo_gradient": first_pseudo_gradient,
+                "mean_absolute_xyz_change": xyz_change, "mean_absolute_dc_change": dc_change,
+                "seconds": perf_counter() - start, "peak_allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
+                "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30})
