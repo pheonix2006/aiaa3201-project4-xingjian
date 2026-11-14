@@ -19,3 +19,15 @@ done
 )
 chmod a-w "$snapshot/scripts/"* "$snapshot/SHA256SUMS"
 sha256sum "$snapshot/SHA256SUMS"
+
+cat > "$snapshot/launch.sh" <<'LAUNCH'
+#!/usr/bin/env bash
+set -euo pipefail
+snapshot=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+(
+    cd "$snapshot/scripts"
+    sha256sum -c "$snapshot/SHA256SUMS"
+)
+exec bash "$snapshot/scripts/part3_truck_job.sh" "$snapshot/runs/${1##*/}" "$snapshot/runs/${2##*/}"
+LAUNCH
+chmod a-w "$snapshot/launch.sh"
