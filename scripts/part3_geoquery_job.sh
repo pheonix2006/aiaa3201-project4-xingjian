@@ -15,7 +15,19 @@ test -s "$assets/inference_checkpoint_audit.json"
 test -s "$assets/geoquery_inference.pt"
 test -s "$assets/sd-turbo_files.json"
 if [[ "$stage" == frozen ]]; then
-    test -s "$project/provenance/part3_geoquery_frozen.json"
+    cp "$project/provenance/part3_geoquery_frozen.json" "$run/protocol.json"
+    "$project/envs/i3dgs/bin/python" - "$run/protocol.json" "$split" "$scene" <<'PY_FROZEN'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+protocol = json.loads(Path(sys.argv[1]).read_text())
+split, scene = Path(sys.argv[2]), sys.argv[3]
+assert protocol["status"] == "frozen for final evaluation"
+for file, key in (("split.json", "split_sha256"), ("cameras.json", "reference_camera_sha256")):
+    assert hashlib.sha256((split / file).read_bytes()).hexdigest() == protocol[key][scene]
+PY_FROZEN
 fi
 source "$project/baseline/teammate/runtime_env.sh"
 export PYTHONDONTWRITEBYTECODE=1
@@ -68,8 +80,19 @@ scene_step() {
     python -u "$project/scripts/part3_scene.py" "$@"
 }
 generate() {
+    local batch=$1 code=0
     PYTHONPATH="$assets/python:$assets/source/src" \
-        python -u "$project/scripts/part3_geoquery.py" "$work" "$@"
+        python -u "$project/scripts/part3_geoquery.py" "$work" "$batch" || code=$?
+    if [[ $code -eq 42 ]]; then
+        echo "GeoQuery CUDA OOM at $batch. Retrying with attention/VAE slicing." >&2
+        if [[ -d "$batch/generated" ]]; then
+            mv "$batch/generated" "$batch/generated_oom_attempt"
+        fi
+        PYTHONPATH="$assets/python:$assets/source/src" \
+            python -u "$project/scripts/part3_geoquery.py" "$work" "$batch" --slice-attention
+    else
+        return "$code"
+    fi
 }
 if [[ "$stage" == pilot ]]; then
     cp "$project/provenance/part3_geoquery_protocol.json" "$run/pilot_protocol.json"
@@ -85,7 +108,6 @@ if [[ "$stage" == pilot ]]; then
     "$project/envs/i3dgs/bin/python" -u "$project/scripts/part3_verify_pilot.py" "$run" > "$run/pilot_verification.json"
     exit
 fi
-cp "$project/provenance/part3_geoquery_frozen.json" "$run/protocol.json"
 steps=$("$project/envs/i3dgs/bin/python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["updates_per_round"])' "$run/protocol.json")
 scene_step prepare "$split" "$base" "$run/generation1" --seed 1001
 generate "$run/generation1"

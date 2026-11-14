@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack
 import json
+import sys
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
@@ -38,6 +39,7 @@ def main():
     parser.add_argument("assets", type=Path)
     parser.add_argument("batch", type=Path)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--slice-attention", action="store_true", help="Retry numerical-equivalent attention slicing after CUDA OOM")
     args = parser.parse_args()
     batch = args.batch.resolve()
     assets = args.assets.resolve()
@@ -61,6 +63,9 @@ def main():
         refiner = GeoQuery(pretrained_path=str(checkpoint), timestep=199, neighborhood_size=3, low_res_only=True)
     refiner.eval()
     refiner.set_eval()
+    if args.slice_attention:
+        refiner.unet.set_attention_slice("auto")
+        refiner.vae.enable_slicing()
     inference_fields = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)
     loaded_counts = {}
     for field, module in (("state_dict_geo_modules", refiner.geo_modules),
@@ -151,9 +156,13 @@ def main():
         "allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
         "reserved_gib": torch.cuda.max_memory_reserved() / 2**30,
         "views": rows, "window_size": 3, "low_res_only": True, "cuPy_synthetic_plane_check": tested_geometry,
-        "exact_keys_and_values_loaded": loaded_counts,
+        "exact_keys_and_values_loaded": loaded_counts, "attention_slicing": args.slice_attention,
     }, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except torch.cuda.OutOfMemoryError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(42) from error
