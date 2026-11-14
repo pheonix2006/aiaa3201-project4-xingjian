@@ -31,7 +31,7 @@ def main():
                      before / "generated" / (name + ".png"),
                      root / f"weighted{index + 1}" / (name + "_confidence.png"),
                      after / newer["render"])
-            titles = ("Training reference", "Before update", "GeoQuery output", "Confidence", "Updated render")
+            titles = ("Real input (different camera)", "Before update", "GeoQuery output", "Confidence", "Updated render")
             for column, (path, title) in enumerate(zip(paths, titles)):
                 axis = axes[index * n + row, column]
                 with Image.open(path) as image:

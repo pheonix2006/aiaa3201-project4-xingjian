@@ -73,7 +73,11 @@ with weights.open("rb") as f:
     if weights.stat().st_size != expected["compact_bytes"] or hashlib.file_digest(f, "sha256").hexdigest() != expected["compact_sha256"]:
         raise SystemExit("The staged inference checkpoint failed verification")
 PY_VERIFY
-# LPIPS evaluation uses its existing weights path and offline protocol.
+# Use the exact Part 2 weights, staged once for all independent evaluations.
+if [[ "$stage" == frozen ]]; then
+    cp "$project/runs/deps/vgg16_features.pt" "$work/vgg16_features.pt"
+    export PART2_VGG_FEATURES="$work/vgg16_features.pt"
+fi
 export PYTHONPATH="$project/src/i3dgs"
 nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv
 scene_step() {

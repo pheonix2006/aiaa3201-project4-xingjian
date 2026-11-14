@@ -222,6 +222,7 @@ def fit(args):
     bg_rng = torch.Generator(device="cuda").manual_seed(args.seed)
     draws = {"real": {}, "pseudo": {}}
     losses = []
+    first_pseudo_gradient = None
     for step in range(args.steps):
         real_index = int(rng.integers(len(real)))
         pseudo_index = int(rng.integers(max(1, len(pseudo))))
@@ -244,6 +245,12 @@ def fit(args):
             loss = ((1 - defaults.lambda_dssim) * l1.mean()
                     + defaults.lambda_dssim * (1 - fused_ssim(prediction[None], target[None])))
         loss.backward()
+        if use_pseudo and first_pseudo_gradient is None:
+            xyz_grad = scene.hierarchy.active_gaussians["xyz"]["val"].grad
+            dc_grad = scene.hierarchy.active_gaussians["f_dc"]["val"].grad
+            first_pseudo_gradient = {"step": step + 1, "xyz_l2": xyz_grad.norm().item(),
+                                     "f_dc_l2": dc_grad.norm().item(),
+                                     "visible_gaussians": pack["visibility_filter"].sum().item()}
         optimizer.step(pack["visibility_filter"], initial_count)
         if step in (0, args.steps - 1) or (step + 1) % 100 == 0:
             losses.append({"step": step + 1, "loss": loss.detach().item(), "source": kind})
@@ -259,6 +266,7 @@ def fit(args):
     write_json(args.output / "metadata.json", metadata)
     write_json(args.output / "fit.json", {"arm": args.arm, "updates": args.steps, "draws": draws,
                "confidence": confidence_stats, "loss_samples": losses, "gaussian_nodes": initial_count,
+               "first_pseudo_gradient": first_pseudo_gradient,
                "mean_absolute_xyz_change": xyz_change, "mean_absolute_dc_change": dc_change,
                "seconds": perf_counter() - start, "peak_allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
                "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30})

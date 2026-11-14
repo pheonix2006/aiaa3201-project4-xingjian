@@ -121,6 +121,47 @@ def generation_montage(output, scene, run):
     plt.close(figure)
 
 
+def write_method_and_results(output, scores, comparisons, resources, details, n_renders):
+    lines = [
+        "# Part 3 GeoQuery 两轮生成监督实验", "",
+        "从 2,000 次原生高斯更新后的稀疏 i3dgs 场景出发。以按时序相邻的已注册真实训练相机为端点，"
+        "用平移中点和旋转球面插值设定虚拟相机。GeoQuery 接收该虚拟视角的渲染、同组真实参考图、"
+        "估计内参与相机位姿，以及场景单位的参考 Z 深度。深度由 alpha 除以累计逆深度近似，"
+        "低 alpha 用无效深度标记。每轮融合后从该分支新模型重新渲染、选参考和生成下一轮伪图。",
+        "", "所有分支从同一 PLY 开始，每轮重置高斯 Adam，共两轮，每轮 500 步。"
+        "控制组每轮 500 次真实图采样，两组融合每轮均为 350 次真实图与 150 次生成图。"
+        "直接组整图使用固定伪图系数 0.30；加权组再按深度、颜色检查分配像素权重。"
+        "投影深度冲突和颜色冲突予以拒绝，仅遮挡像素权重为零，缺少有效观测的像素给 0.15 权重。"
+        "整个过程固定相机、内参和高斯拓扑，允许移动已有高斯。此实验评价生成监督参与三维优化的效果，"
+        "场景深度与置信度只反映训练侧一致性，无法验证未知区域的几何。",
+        "", f"固定保留 RGB 与参考相机隔离到独立评价，按训练注册相机拟合 Sim(3)。"
+        f"本汇总逐图核对了 {n_renders} 张渲染的尺寸、名单和有限指标。", "",
+        "| 场景 | 稀疏输入 / 已注册 | 阶段 | 总高斯更新 | PSNR ↑ | SSIM ↑ | LPIPS ↓ |",
+        "|---|---:|---|---:|---:|---:|---:|",
+    ]
+    for row in scores:
+        lines.append("| {scene} | {sparse_inputs} / {real_registered} | {stage} | {gaussian_updates} | "
+                     "{psnr:.3f} | {ssim:.4f} | {lpips_vgg:.4f} |".format(**row))
+    lines.extend(["", "| 场景 | 第二轮成对差值 | ΔPSNR dB | ΔSSIM | ΔLPIPS | PSNR/SSIM/LPIPS 改善图数 |",
+                  "|---|---|---:|---:|---:|---:|"])
+    for row in comparisons:
+        if not row["new"].endswith("2") or not row["old"].endswith("2"):
+            continue
+        lines.append("| {scene} | {new} − {old} | {delta_psnr:+.3f} | {delta_ssim:+.4f} | "
+                     "{delta_lpips_vgg:+.4f} | {improved_psnr}/{improved_ssim}/{improved_lpips_vgg} |".format(**row))
+    lines += ["", "同轮比较固定实际高斯更新量。真实监督次数和生成开销随分支变化。以下生成耗时为各次公共首轮及分支次轮的实测合计。",
+              "", "| 场景 | GeoQuery 进程秒数 | 其中前向秒数 | 生成峰值分配/保留 GiB | 重建单轮秒数范围 |",
+              "|---|---:|---:|---:|---:|"]
+    for scene in details:
+        gen = [r for r in resources if r["scene"] == scene and r["kind"] == "generation"]
+        fit = [r for r in resources if r["scene"] == scene and r["kind"] == "reconstruction"]
+        seconds = [r["seconds"] for r in fit]
+        lines.append(f"| {scene} | {sum(r['seconds'] for r in gen):.2f} | {sum(r['forward_seconds'] for r in gen):.2f} | "
+                     f"{max(r['allocated_gib'] for r in gen):.2f}/{max(r['reserved_gib'] for r in gen):.2f} | "
+                     f"{min(seconds):.2f}–{max(seconds):.2f} |")
+    (output / "method_results_zh.md").write_text("\n".join(lines) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
@@ -169,7 +210,16 @@ def main():
             fit = read(run / stage / "fit.json")
             assert fit["updates"] == budget
             assert sum(sum(x.values()) for x in fit["draws"].values()) == budget
-            assert (not fit["draws"]["pseudo"]) == stage.startswith("control")
+            pseudo_count = sum(fit["draws"]["pseudo"].values())
+            real_count = sum(fit["draws"]["real"].values())
+            assert set(fit["draws"]["real"]) <= set(manifest["sparse"])
+            if stage.startswith("control"):
+                assert pseudo_count == 0 and real_count == budget
+            else:
+                assert pseudo_count == budget * 3 // 10 and real_count == budget * 7 // 10
+                observed = fit["first_pseudo_gradient"]
+                assert observed["visible_gaussians"] > 0
+                assert isfinite(observed["xyz_l2"]) and isfinite(observed["f_dc_l2"])
             assert max(fit["mean_absolute_xyz_change"], fit["mean_absolute_dc_change"]) > 0
             arms[stage] = fit
             resources.append({"scene": scene, "stage": stage, "kind": "reconstruction",
@@ -192,6 +242,7 @@ def main():
     save_csv(args.output / "paired_comparisons.csv", comparisons)
     save_csv(args.output / "resources.csv", resources)
     plot_metrics(args.output, list(cases), details)
+    write_method_and_results(args.output, scores, comparisons, resources, details, len(per_view))
     (args.output / "summary.json").write_text(json.dumps({"scenes": details, "verified_heldout_renders": len(per_view)},
                                                          indent=2, allow_nan=False) + "\n")
 
