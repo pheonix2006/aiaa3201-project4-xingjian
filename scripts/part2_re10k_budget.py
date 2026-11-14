@@ -65,10 +65,11 @@ def export_for_render(scene, path, updates):
 
 
 class BudgetDiagnostic(ReconstructionTask):
-    def __init__(self, args, arm, thread_errors):
+    def __init__(self, args, arm, thread_errors, protocol):
         super().__init__(args)
         self.output = Path(args.model_path)
         self.arm = arm
+        self.protocol = protocol
         self.thread_errors = thread_errors
         self.bootstrap = None
         self.events = []
@@ -159,8 +160,8 @@ class BudgetDiagnostic(ReconstructionTask):
         scene = self.scene_model
         scene.join_optimization_thread()
         assert not self.thread_errors, self.thread_errors
-        assert len(self.dataset) == 142 and self.bootstrap is not None
-        assert self.scene_model.width == self.scene_model.height == 256
+        assert len(self.dataset) == self.protocol["input_count"] and self.bootstrap is not None
+        assert [scene.width, scene.height] == self.protocol["input_image_size"]
         assert not any(kf.is_test for kf in scene.keyframes)
         opt = scene.gaussian_optimizer
         native = opt.diagnostic_updates
@@ -240,17 +241,20 @@ class BudgetDiagnostic(ReconstructionTask):
 
 def main():
     arm = os.environ["RE10K_BUDGET_ARM"]
-    assert arm in {"B", "C"}
+    assert arm in {"B", "C", "S"}
     args = get_args()
     assert args.test_hold == -1 and not args.use_colmap_poses and not args.eval_poses
     assert args.num_iterations == 30 and not args.save_at_finetune_epoch
     output = Path(args.model_path)
     prereg = json.loads((output.parent / "preregistration.json").read_text())
     project = Path(__file__).resolve().parents[1]
-    baseline = json.loads((project / prereg["A"]["run"] / "arguments.json").read_text())
-    assert {k: v for k, v in vars(args).items() if k != "model_path"} == {
-        k: v for k, v in baseline.items() if k != "model_path"
-    }
+    if prereg["A"] is not None:
+        baseline = json.loads((project / prereg["A"]["run"] / "arguments.json").read_text())
+        assert {k: v for k, v in vars(args).items() if k != "model_path"} == {
+            k: v for k, v in baseline.items() if k != "model_path"
+        }
+    else:
+        assert arm == "S" and prereg["scene"] == "TnT-truck"
     write_json(output / "arguments.json", vars(args))
     os.chdir(output)
     socket.setdefaulttimeout(20)
@@ -291,9 +295,10 @@ def main():
     threading.excepthook = record_thread_error
     faulthandler.dump_traceback_later(120, repeat=True)
     start = perf_counter()
-    task = BudgetDiagnostic(args, arm, thread_errors)
+    task = BudgetDiagnostic(args, arm, thread_errors, prereg)
     frozen_split = json.loads((Path(args.source_path).parent / "split.json").read_text())
-    assert task.dataset.image_name_list == frozen_split["train"]
+    images_key = "sparse" if arm == "S" else "train"
+    assert task.dataset.image_name_list == frozen_split[images_key]
     task.run()
     write_json(output / "training_process.json", {"wall_seconds": perf_counter() - start})
     faulthandler.cancel_dump_traceback_later()

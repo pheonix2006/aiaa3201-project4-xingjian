@@ -1,6 +1,7 @@
 """Render frozen reference cameras from an independently trained i3dgs model."""
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -77,7 +78,8 @@ def main():
     args = get_args()
     scene = SceneModel.from_scene(str(run), args)
     lp = lpips.LPIPS(net="vgg", pnet_rand=True)
-    trunk = (root / "runs/deps/vgg16_features.pt").read_bytes()
+    trunk_path = Path(os.environ.get("PART2_VGG_FEATURES", root / "runs/deps/vgg16_features.pt"))
+    trunk = trunk_path.read_bytes()
     lp.net.load_state_dict(torch.load(BytesIO(trunk), map_location="cpu", weights_only=True), strict=True)
     lp = lp.cuda().eval()
     w, h = split["image_size"]

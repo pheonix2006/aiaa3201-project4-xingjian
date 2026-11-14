@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "size": [
+        24,
+        16
+      ],
+      "focal": 32,
+      "shift_x_px": 1,
+      "max_identity_rgb_error": 5.960464477539063e-08,
+      "valid_fraction_shifted": 0.9583333134651184
+    },
+    {
+      "size": [
+        48,
+        32
+      ],
+      "focal": 64,
+      "shift_x_px": 1,
+      "max_identity_rgb_error": 5.960464477539063e-08,
+      "valid_fraction_shifted": 0.9791666865348816
+    }
+  ],
+  "resize_intrinsics_pass": true
+}

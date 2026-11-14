@@ -1,0 +1,63 @@
+{
+  "scene": "TnT-truck",
+  "image_size": [
+    384,
+    216
+  ],
+  "test": [
+    "000001.png",
+    "000009.png",
+    "000017.png",
+    "000025.png",
+    "000033.png",
+    "000041.png",
+    "000049.png",
+    "000057.png",
+    "000065.png",
+    "000073.png",
+    "000081.png",
+    "000089.png",
+    "000097.png",
+    "000105.png",
+    "000113.png",
+    "000121.png",
+    "000129.png",
+    "000137.png",
+    "000145.png",
+    "000153.png",
+    "000161.png",
+    "000169.png",
+    "000177.png",
+    "000185.png",
+    "000193.png",
+    "000201.png",
+    "000209.png",
+    "000217.png",
+    "000225.png",
+    "000233.png",
+    "000241.png",
+    "000249.png"
+  ],
+  "sparse": [
+    "000002.png",
+    "000032.png",
+    "000063.png",
+    "000095.png",
+    "000126.png",
+    "000157.png",
+    "000189.png",
+    "000220.png",
+    "000251.png"
+  ],
+  "source_dimensions": [
+    979,
+    546
+  ],
+  "calibration_dimensions": [
+    1957,
+    1091
+  ],
+  "selection": "Lexicographic order; every eighth image from zero held out. Nine fixed original names.",
+  "split_sha256": "6e5b1b1e0dd38a1d097f06edb3588e096b9aa60b5950b8af9a5109971cd7c36c",
+  "reference_camera_sha256": "c6a3dcffa61a5aa17af494c198f43d10b91b7d93b02e183bc54832e315d1a53d"
+}
