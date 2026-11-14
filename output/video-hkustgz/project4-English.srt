@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:06,276
+Our project asks how photographs can become a three dimensional
+scene that we can view from new positions.
+
+2
+00:00:06,771 --> 00:00:12,593
+In this progress report, we study two questions: which
+initialization gives a
+
+3
+00:00:12,613 --> 00:00:16,670
+better starting point, and what happens when we keep far fewer
+photographs?
+
+4
+00:00:17,900 --> 00:00:21,359
+First, estimate the cameras and initial geometry.
+
+5
+00:00:21,794 --> 00:00:24,718
+Colmap does this by matching features across photographs.
+
+6
+00:00:25,333 --> 00:00:27,977
+V G G T and Omega use trained networks.
+
+7
+00:00:28,352 --> 00:00:31,976
+Each method then feeds the same Gaussian splatting system,
+
+8
+00:00:32,151 --> 00:00:37,755
+which optimizes colored, semi transparent ellipsoids to match the
+images.
+
+9
+00:00:37,775 --> 00:00:41,534
+D A three Base adds a smaller model comparison.
+
+10
+00:00:42,967 --> 00:00:47,446
+We use three required scenes: an indoor room, a Waymo street,
+
+11
+00:00:47,621 --> 00:00:49,046
+and an outdoor garden.
+
+12
+00:00:49,661 --> 00:00:54,545
+Each method gets sixty four training images and two thousand
+optimization steps.
+
+13
+00:00:55,060 --> 00:00:57,205
+Training and test content are separate.
+
+14
+00:00:57,920 --> 00:01:02,284
+Reference test cameras specify evaluation viewpoints, not
+training inputs.
+
+15
+00:01:02,939 --> 00:01:07,364
+Our three image metrics measure pixel accuracy, structural
+similarity,
+
+16
+00:01:07,839 --> 00:01:09,283
+and perceptual distance.
+
+17
+00:01:10,767 --> 00:01:14,326
+The indoor comparison shows the clearest improvement.
+
+18
+00:01:14,561 --> 00:01:20,380
+Omega reaches eighteen point four six decibels, compared with
+thirteen point nine
+
+19
+00:01:20,400 --> 00:01:25,445
+zero for Colmap and ten point seven seven for ordinary
+
+20
+00:01:25,465 --> 00:01:27,145
+V G G T.
+
+21
+00:01:27,360 --> 00:01:33,204
+It improves all three image metrics against both methods on every
+one of the thirty five test views.
+
+22
+00:01:33,559 --> 00:01:39,083
+In these matched views, the room shape and furniture align more
+closely with the reference.
+
+23
+00:01:39,103 --> 00:01:45,283
+Omega also estimates more accurate camera positions and
+orientations in this scene.
+
+24
+00:01:46,900 --> 00:01:50,059
+The outdoor scenes give a different picture.
+
+25
+00:01:50,294 --> 00:01:55,859
+In the garden, Omega improves ordinary V G G T by six point three
+six
+
+26
+00:01:55,879 --> 00:02:00,998
+decibels, but Colmap remains best on all three average metrics.
+
+27
+00:02:01,393 --> 00:02:06,957
+On Waymo, Colmap leads pixel accuracy, V G G T leads
+
+28
+00:02:06,977 --> 00:02:11,496
+structural similarity, and Omega has the lowest perceptual
+distance.
+
+29
+00:02:11,851 --> 00:02:15,575
+That perceptual advantage over Colmap is small.
+
+30
+00:02:15,595 --> 00:02:19,035
+Average scores and individual views both matter.
+
+31
+00:02:20,767 --> 00:02:25,646
+Omega needs about nine point one gibibytes of allocated GPU
+memory.
+
+32
+00:02:26,061 --> 00:02:31,105
+D A three Base uses three point four to four point eight, with
+lower quality here.
+
+33
+00:02:31,359 --> 00:02:36,263
+Input resizing differs by model: Omega processes more pixels on
+Waymo.
+
+34
+00:02:36,718 --> 00:02:42,682
+Each Omega job computed for about one minute, but waited eleven
+to thirteen minutes for a GPU.
+
+35
+00:02:44,167 --> 00:02:48,486
+Part two uses eye three D G S without supplied camera poses.
+
+36
+00:02:48,861 --> 00:02:54,266
+For each scene, we compare full and sparse inputs using the same
+configuration and test views.
+
+37
+00:02:54,521 --> 00:02:58,825
+Sparse frames follow the required intervals, with test content
+excluded.
+
+38
+00:02:59,220 --> 00:03:02,745
+Full inputs achieve better average quality in all three scenes.
+
+39
+00:03:02,765 --> 00:03:07,065
+The pixel accuracy gap is small indoors, moderate on Waymo,
+
+40
+00:03:07,085 --> 00:03:08,744
+and about two decibels in the garden.
+
+41
+00:03:10,167 --> 00:03:12,606
+Why is the indoor improvement small?
+
+42
+00:03:13,101 --> 00:03:18,545
+The full run receives one hundred forty two images, but exports
+only six keyframes and
+
+43
+00:03:18,565 --> 00:03:20,505
+initializes at the sequence end.
+
+44
+00:03:21,000 --> 00:03:22,825
+The sparse run exports four.
+
+45
+00:03:22,920 --> 00:03:24,924
+Both struggle at early viewpoints.
+
+46
+00:03:25,779 --> 00:03:32,203
+Effective view coverage and initialization timing may therefore
+matter alongside input count.
+
+47
+00:03:32,678 --> 00:03:35,023
+This is a lead for further experiments.
+
+48
+00:03:36,467 --> 00:03:41,706
+Next, we will select poorly covered views, generate or restore
+observations,
+
+49
+00:03:42,300 --> 00:03:44,925
+and reconstruct again for at least two rounds.
+
+50
+00:03:45,620 --> 00:03:51,183
+We will evaluate each round on the same held-out test set and
+check geometric consistency.
+
+51
+00:03:52,218 --> 00:03:59,022
+We have completed twelve initialization runs and six full versus
+sparse runs. Thank you.

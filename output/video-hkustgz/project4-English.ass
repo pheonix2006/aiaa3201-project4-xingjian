@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Caption,Arial,38,&H00663300,&H00663300,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,8,0,2,112,112,42,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:06.28,Caption,,0,0,0,,Our project asks how photographs can become a three dimensional\Nscene that we can view from new positions.
+Dialogue: 0,0:00:06.77,0:00:12.59,Caption,,0,0,0,,In this progress report, we study two questions: which\Ninitialization gives a
+Dialogue: 0,0:00:12.61,0:00:16.67,Caption,,0,0,0,,better starting point, and what happens when we keep far fewer\Nphotographs?
+Dialogue: 0,0:00:17.90,0:00:21.36,Caption,,0,0,0,,First, estimate the cameras and initial geometry.
+Dialogue: 0,0:00:21.79,0:00:24.72,Caption,,0,0,0,,Colmap does this by matching features across photographs.
+Dialogue: 0,0:00:25.33,0:00:27.98,Caption,,0,0,0,,V G G T and Omega use trained networks.
+Dialogue: 0,0:00:28.35,0:00:31.98,Caption,,0,0,0,,Each method then feeds the same Gaussian splatting system,
+Dialogue: 0,0:00:32.15,0:00:37.75,Caption,,0,0,0,,which optimizes colored, semi transparent ellipsoids to match the\Nimages.
+Dialogue: 0,0:00:37.77,0:00:41.53,Caption,,0,0,0,,D A three Base adds a smaller model comparison.
+Dialogue: 0,0:00:42.97,0:00:47.45,Caption,,0,0,0,,We use three required scenes: an indoor room, a Waymo street,
+Dialogue: 0,0:00:47.62,0:00:49.05,Caption,,0,0,0,,and an outdoor garden.
+Dialogue: 0,0:00:49.66,0:00:54.55,Caption,,0,0,0,,Each method gets sixty four training images and two thousand\Noptimization steps.
+Dialogue: 0,0:00:55.06,0:00:57.20,Caption,,0,0,0,,Training and test content are separate.
+Dialogue: 0,0:00:57.92,0:01:02.28,Caption,,0,0,0,,Reference test cameras specify evaluation viewpoints, not\Ntraining inputs.
+Dialogue: 0,0:01:02.94,0:01:07.36,Caption,,0,0,0,,Our three image metrics measure pixel accuracy, structural\Nsimilarity,
+Dialogue: 0,0:01:07.84,0:01:09.28,Caption,,0,0,0,,and perceptual distance.
+Dialogue: 0,0:01:10.77,0:01:14.33,Caption,,0,0,0,,The indoor comparison shows the clearest improvement.
+Dialogue: 0,0:01:14.56,0:01:20.38,Caption,,0,0,0,,Omega reaches eighteen point four six decibels, compared with\Nthirteen point nine
+Dialogue: 0,0:01:20.40,0:01:25.44,Caption,,0,0,0,,zero for Colmap and ten point seven seven for ordinary
+Dialogue: 0,0:01:25.46,0:01:27.14,Caption,,0,0,0,,V G G T.
+Dialogue: 0,0:01:27.36,0:01:33.20,Caption,,0,0,0,,It improves all three image metrics against both methods on every\None of the thirty five test views.
+Dialogue: 0,0:01:33.56,0:01:39.08,Caption,,0,0,0,,In these matched views, the room shape and furniture align more\Nclosely with the reference.
+Dialogue: 0,0:01:39.10,0:01:45.28,Caption,,0,0,0,,Omega also estimates more accurate camera positions and\Norientations in this scene.
+Dialogue: 0,0:01:46.90,0:01:50.06,Caption,,0,0,0,,The outdoor scenes give a different picture.
+Dialogue: 0,0:01:50.29,0:01:55.86,Caption,,0,0,0,,In the garden, Omega improves ordinary V G G T by six point three\Nsix
+Dialogue: 0,0:01:55.88,0:02:01.00,Caption,,0,0,0,,decibels, but Colmap remains best on all three average metrics.
+Dialogue: 0,0:02:01.39,0:02:06.96,Caption,,0,0,0,,On Waymo, Colmap leads pixel accuracy, V G G T leads
+Dialogue: 0,0:02:06.98,0:02:11.50,Caption,,0,0,0,,structural similarity, and Omega has the lowest perceptual\Ndistance.
+Dialogue: 0,0:02:11.85,0:02:15.58,Caption,,0,0,0,,That perceptual advantage over Colmap is small.
+Dialogue: 0,0:02:15.60,0:02:19.03,Caption,,0,0,0,,Average scores and individual views both matter.
+Dialogue: 0,0:02:20.77,0:02:25.65,Caption,,0,0,0,,Omega needs about nine point one gibibytes of allocated GPU\Nmemory.
+Dialogue: 0,0:02:26.06,0:02:31.10,Caption,,0,0,0,,D A three Base uses three point four to four point eight, with\Nlower quality here.
+Dialogue: 0,0:02:31.36,0:02:36.26,Caption,,0,0,0,,Input resizing differs by model: Omega processes more pixels on\NWaymo.
+Dialogue: 0,0:02:36.72,0:02:42.68,Caption,,0,0,0,,Each Omega job computed for about one minute, but waited eleven\Nto thirteen minutes for a GPU.
+Dialogue: 0,0:02:44.17,0:02:48.49,Caption,,0,0,0,,Part two uses eye three D G S without supplied camera poses.
+Dialogue: 0,0:02:48.86,0:02:54.27,Caption,,0,0,0,,For each scene, we compare full and sparse inputs using the same\Nconfiguration and test views.
+Dialogue: 0,0:02:54.52,0:02:58.83,Caption,,0,0,0,,Sparse frames follow the required intervals, with test content\Nexcluded.
+Dialogue: 0,0:02:59.22,0:03:02.74,Caption,,0,0,0,,Full inputs achieve better average quality in all three scenes.
+Dialogue: 0,0:03:02.76,0:03:07.06,Caption,,0,0,0,,The pixel accuracy gap is small indoors, moderate on Waymo,
+Dialogue: 0,0:03:07.08,0:03:08.74,Caption,,0,0,0,,and about two decibels in the garden.
+Dialogue: 0,0:03:10.17,0:03:12.61,Caption,,0,0,0,,Why is the indoor improvement small?
+Dialogue: 0,0:03:13.10,0:03:18.55,Caption,,0,0,0,,The full run receives one hundred forty two images, but exports\Nonly six keyframes and
+Dialogue: 0,0:03:18.57,0:03:20.51,Caption,,0,0,0,,initializes at the sequence end.
+Dialogue: 0,0:03:21.00,0:03:22.82,Caption,,0,0,0,,The sparse run exports four.
+Dialogue: 0,0:03:22.92,0:03:24.92,Caption,,0,0,0,,Both struggle at early viewpoints.
+Dialogue: 0,0:03:25.78,0:03:32.20,Caption,,0,0,0,,Effective view coverage and initialization timing may therefore\Nmatter alongside input count.
+Dialogue: 0,0:03:32.68,0:03:35.02,Caption,,0,0,0,,This is a lead for further experiments.
+Dialogue: 0,0:03:36.47,0:03:41.71,Caption,,0,0,0,,Next, we will select poorly covered views, generate or restore\Nobservations,
+Dialogue: 0,0:03:42.30,0:03:44.92,Caption,,0,0,0,,and reconstruct again for at least two rounds.
+Dialogue: 0,0:03:45.62,0:03:51.18,Caption,,0,0,0,,We will evaluate each round on the same held-out test set and\Ncheck geometric consistency.
+Dialogue: 0,0:03:52.22,0:03:59.02,Caption,,0,0,0,,We have completed twelve initialization runs and six full versus\Nsparse runs. Thank you.

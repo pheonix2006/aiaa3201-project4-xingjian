@@ -1,0 +1,442 @@
+{
+  "method": "cached_faster_whisper_tiny.en_word_timestamps_script_corrected",
+  "asr_model": null,
+  "fallback_note": null,
+  "style": {
+    "font": "Arial",
+    "text_color": "#003366",
+    "box_color": "#FFFFFF",
+    "bottom_margin_pixels": 58,
+    "template_rule_y": 1066,
+    "content_bottom_y": 936
+  },
+  "cue_count": 51,
+  "non_overlapping": true,
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 6.27637323943662,
+      "text": "Our project asks how photographs can become a three dimensional scene that we can view from new positions."
+    },
+    {
+      "index": 2,
+      "start": 6.771009389671362,
+      "end": 12.592664319248827,
+      "text": "In this progress report, we study two questions: which initialization gives a"
+    },
+    {
+      "index": 3,
+      "start": 12.612664319248827,
+      "end": 16.670269953051648,
+      "text": "better starting point, and what happens when we keep far fewer photographs?"
+    },
+    {
+      "index": 4,
+      "start": 17.9,
+      "end": 21.359125023411373,
+      "text": "First, estimate the cameras and initial geometry."
+    },
+    {
+      "index": 5,
+      "start": 21.793979193979933,
+      "end": 24.718250046822742,
+      "text": "Colmap does this by matching features across photographs."
+    },
+    {
+      "index": 6,
+      "start": 25.333057343645486,
+      "end": 27.977401111204014,
+      "text": "V G G T and Omega use trained networks."
+    },
+    {
+      "index": 7,
+      "start": 28.352270906354516,
+      "end": 31.976359472408028,
+      "text": "Each method then feeds the same Gaussian splatting system,"
+    },
+    {
+      "index": 8,
+      "start": 32.151281349498326,
+      "end": 37.75485430434782,
+      "text": "which optimizes colored, semi transparent ellipsoids to match the images."
+    },
+    {
+      "index": 9,
+      "start": 37.774854304347826,
+      "end": 41.53386995568562,
+      "text": "D A three Base adds a smaller model comparison."
+    },
+    {
+      "index": 10,
+      "start": 42.96666666666667,
+      "end": 47.44612378413655,
+      "text": "We use three required scenes: an indoor room, a Waymo street,"
+    },
+    {
+      "index": 11,
+      "start": 47.62108660040161,
+      "end": 49.04592547088354,
+      "text": "and an outdoor garden."
+    },
+    {
+      "index": 12,
+      "start": 49.66083375100402,
+      "end": 54.54524376907631,
+      "text": "Each method gets sixty four training images and two thousand optimization steps."
+    },
+    {
+      "index": 13,
+      "start": 55.0601644437751,
+      "end": 57.204914073293175,
+      "text": "Training and test content are separate."
+    },
+    {
+      "index": 14,
+      "start": 57.919809958835344,
+      "end": 62.28428442871486,
+      "text": "Reference test cameras specify evaluation viewpoints, not training inputs."
+    },
+    {
+      "index": 15,
+      "start": 62.93918775100402,
+      "end": 67.36365478413654,
+      "text": "Our three image metrics measure pixel accuracy, structural similarity,"
+    },
+    {
+      "index": 16,
+      "start": 67.83858041666666,
+      "end": 69.28341680823293,
+      "text": "and perceptual distance."
+    },
+    {
+      "index": 17,
+      "start": 70.76666666666667,
+      "end": 74.326249484375,
+      "text": "The indoor comparison shows the clearest improvement."
+    },
+    {
+      "index": 18,
+      "start": 74.561206078125,
+      "end": 80.3798052157738,
+      "text": "Omega reaches eighteen point four six decibels, compared with thirteen point nine"
+    },
+    {
+      "index": 19,
+      "start": 80.3998052157738,
+      "end": 85.44490871354166,
+      "text": "zero for Colmap and ten point seven seven for ordinary"
+    },
+    {
+      "index": 20,
+      "start": 85.46490871354166,
+      "end": 87.14470373958332,
+      "text": "V G G T."
+    },
+    {
+      "index": 21,
+      "start": 87.35966274479166,
+      "end": 93.20397306770832,
+      "text": "It improves all three image metrics against both methods on every one of the thirty five test views."
+    },
+    {
+      "index": 22,
+      "start": 93.55891519270833,
+      "end": 99.08326409895832,
+      "text": "In these matched views, the room shape and furniture align more closely with the reference."
+    },
+    {
+      "index": 23,
+      "start": 99.10326409895832,
+      "end": 105.282516546875,
+      "text": "Omega also estimates more accurate camera positions and orientations in this scene."
+    },
+    {
+      "index": 24,
+      "start": 106.9,
+      "end": 110.05948452222222,
+      "text": "The outdoor scenes give a different picture."
+    },
+    {
+      "index": 25,
+      "start": 110.29442387777777,
+      "end": 115.8585074728395,
+      "text": "In the garden, Omega improves ordinary V G G T by six point three six"
+    },
+    {
+      "index": 26,
+      "start": 115.8785074728395,
+      "end": 120.99764160493828,
+      "text": "decibels, but Colmap remains best on all three average metrics."
+    },
+    {
+      "index": 27,
+      "start": 121.39255400740741,
+      "end": 126.95663760246914,
+      "text": "On Waymo, Colmap leads pixel accuracy, V G G T leads"
+    },
+    {
+      "index": 28,
+      "start": 126.97663760246914,
+      "end": 131.49587280864196,
+      "text": "structural similarity, and Omega has the lowest perceptual distance."
+    },
+    {
+      "index": 29,
+      "start": 131.8507919493827,
+      "end": 135.57518550493828,
+      "text": "That perceptual advantage over Colmap is small."
+    },
+    {
+      "index": 30,
+      "start": 135.59518550493829,
+      "end": 139.03460264444445,
+      "text": "Average scores and individual views both matter."
+    },
+    {
+      "index": 31,
+      "start": 140.76666666666668,
+      "end": 145.6456629094982,
+      "text": "Omega needs about nine point one gibibytes of allocated GPU memory."
+    },
+    {
+      "index": 32,
+      "start": 146.0605495143369,
+      "end": 151.10451635842296,
+      "text": "D A three Base uses three point four to four point eight, with lower quality here."
+    },
+    {
+      "index": 33,
+      "start": 151.35943656182795,
+      "end": 156.26343280465952,
+      "text": "Input resizing differs by model: Omega processes more pixels on Waymo."
+    },
+    {
+      "index": 34,
+      "start": 156.71831100985665,
+      "end": 162.68208466218638,
+      "text": "Each Omega job computed for about one minute, but waited eleven to thirteen minutes for a GPU."
+    },
+    {
+      "index": 35,
+      "start": 164.16666666666669,
+      "end": 168.48626968037635,
+      "text": "Part two uses eye three D G S without supplied camera poses."
+    },
+    {
+      "index": 36,
+      "start": 168.86122264408604,
+      "end": 174.26572594086022,
+      "text": "For each scene, we compare full and sparse inputs using the same configuration and test views."
+    },
+    {
+      "index": 37,
+      "start": 174.5206901932796,
+      "end": 178.8252969698925,
+      "text": "Sparse frames follow the required intervals, with test content excluded."
+    },
+    {
+      "index": 38,
+      "start": 179.22024805215054,
+      "end": 182.74492820537637,
+      "text": "Full inputs achieve better average quality in all three scenes."
+    },
+    {
+      "index": 39,
+      "start": 182.76492820537638,
+      "end": 187.06452181182797,
+      "text": "The pixel accuracy gap is small indoors, moderate on Waymo,"
+    },
+    {
+      "index": 40,
+      "start": 187.08452181182798,
+      "end": 188.7443637698925,
+      "text": "and about two decibels in the garden."
+    },
+    {
+      "index": 41,
+      "start": 190.16666666666669,
+      "end": 192.60630569930998,
+      "text": "Why is the indoor improvement small?"
+    },
+    {
+      "index": 42,
+      "start": 193.1012100583864,
+      "end": 198.5453893975584,
+      "text": "The full run receives one hundred forty two images, but exports only six keyframes and"
+    },
+    {
+      "index": 43,
+      "start": 198.56538939755842,
+      "end": 200.50508704883228,
+      "text": "initializes at the sequence end."
+    },
+    {
+      "index": 44,
+      "start": 200.9999914079087,
+      "end": 202.82472916666669,
+      "text": "The sparse run exports four."
+    },
+    {
+      "index": 45,
+      "start": 202.91969522956478,
+      "end": 204.924405221603,
+      "text": "Both struggle at early viewpoints."
+    },
+    {
+      "index": 46,
+      "start": 205.77925404723993,
+      "end": 212.20328221204883,
+      "text": "Effective view coverage and initialization timing may therefore matter alongside input count."
+    },
+    {
+      "index": 47,
+      "start": 212.67818965631636,
+      "end": 215.02284720010616,
+      "text": "This is a lead for further experiments."
+    },
+    {
+      "index": 48,
+      "start": 216.4666666666667,
+      "end": 221.70553627532394,
+      "text": "Next, we will select poorly covered views, generate or restore observations,"
+    },
+    {
+      "index": 49,
+      "start": 222.30037793256776,
+      "end": 224.924828131331,
+      "text": "and reconstruct again for at least two rounds."
+    },
+    {
+      "index": 50,
+      "start": 225.61964779652536,
+      "end": 231.1834514290342,
+      "text": "We will evaluate each round on the same held-out test set and check geometric consistency."
+    },
+    {
+      "index": 51,
+      "start": 232.21819632126034,
+      "end": 239.02172725235573,
+      "text": "We have completed twelve initialization runs and six full versus sparse runs. Thank you."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "question",
+      "source_voice_seconds": 17.04,
+      "allocated_picture_seconds": 17.9,
+      "effective_tempo": 1.00059,
+      "pause_after_speech_seconds": 0.87,
+      "planned_pause_seconds": 0.8828,
+      "asr_word_count": 42,
+      "asr_alignment_ratio": 1.0,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 3
+    },
+    {
+      "id": "pipeline",
+      "source_voice_seconds": 23.92,
+      "allocated_picture_seconds": 25.0667,
+      "effective_tempo": 1.00026,
+      "pause_after_speech_seconds": 1.1529,
+      "planned_pause_seconds": 1.1507,
+      "asr_word_count": 48,
+      "asr_alignment_ratio": 0.9703,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 6
+    },
+    {
+      "id": "protocol",
+      "source_voice_seconds": 26.56,
+      "allocated_picture_seconds": 27.8,
+      "effective_tempo": 1.00012,
+      "pause_after_speech_seconds": 1.2433,
+      "planned_pause_seconds": 1.2536,
+      "asr_word_count": 53,
+      "asr_alignment_ratio": 0.9295,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 7
+    },
+    {
+      "id": "indoor",
+      "source_voice_seconds": 34.56,
+      "allocated_picture_seconds": 36.1333,
+      "effective_tempo": 1.00012,
+      "pause_after_speech_seconds": 1.5775,
+      "planned_pause_seconds": 1.5649,
+      "asr_word_count": 69,
+      "asr_alignment_ratio": 0.8214,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 7
+    },
+    {
+      "id": "across_scenes",
+      "source_voice_seconds": 32.4,
+      "allocated_picture_seconds": 33.8667,
+      "effective_tempo": 1.00017,
+      "pause_after_speech_seconds": 1.4721,
+      "planned_pause_seconds": 1.4808,
+      "asr_word_count": 58,
+      "asr_alignment_ratio": 0.9503,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 7
+    },
+    {
+      "id": "resources",
+      "source_voice_seconds": 22.32,
+      "allocated_picture_seconds": 23.4,
+      "effective_tempo": 1.00021,
+      "pause_after_speech_seconds": 1.0847,
+      "planned_pause_seconds": 1.0885,
+      "asr_word_count": 51,
+      "asr_alignment_ratio": 0.7373,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 4
+    },
+    {
+      "id": "sparse",
+      "source_voice_seconds": 24.8,
+      "allocated_picture_seconds": 26.0,
+      "effective_tempo": 1.00009,
+      "pause_after_speech_seconds": 1.2023,
+      "planned_pause_seconds": 1.1851,
+      "asr_word_count": 61,
+      "asr_alignment_ratio": 0.9527,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 6
+    },
+    {
+      "id": "failure",
+      "source_voice_seconds": 25.12,
+      "allocated_picture_seconds": 26.3,
+      "effective_tempo": 1.00015,
+      "pause_after_speech_seconds": 1.1839,
+      "planned_pause_seconds": 1.1975,
+      "asr_word_count": 52,
+      "asr_alignment_ratio": 0.9386,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 7
+    },
+    {
+      "id": "next",
+      "source_voice_seconds": 22.64,
+      "allocated_picture_seconds": 23.5333,
+      "effective_tempo": 1.00022,
+      "pause_after_speech_seconds": 0.8983,
+      "planned_pause_seconds": 0.881,
+      "asr_word_count": 49,
+      "asr_alignment_ratio": 0.9637,
+      "subtitle_timing": "word_timestamps_script_corrected",
+      "fallback_reason": null,
+      "subtitle_count": 4
+    }
+  ]
+}

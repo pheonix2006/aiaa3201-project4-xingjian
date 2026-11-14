@@ -1,0 +1,95 @@
+{
+  "source_voices": [
+    "tmp\\video-hkustgz\\qwen-00.wav",
+    "tmp\\video-hkustgz\\qwen-01.wav",
+    "tmp\\video-hkustgz\\qwen-02.wav",
+    "tmp\\video-hkustgz\\qwen-03.wav",
+    "tmp\\video-hkustgz\\qwen-04.wav",
+    "tmp\\video-hkustgz\\qwen-05.wav",
+    "tmp\\video-hkustgz\\qwen-06.wav",
+    "tmp\\video-hkustgz\\qwen-07.wav",
+    "tmp\\video-hkustgz\\qwen-08.wav"
+  ],
+  "source_frames": [
+    [
+      "tmp\\video-hkustgz\\scene-00-0.png",
+      "tmp\\video-hkustgz\\scene-00-1.png",
+      "tmp\\video-hkustgz\\scene-00-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-01-0.png",
+      "tmp\\video-hkustgz\\scene-01-1.png",
+      "tmp\\video-hkustgz\\scene-01-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-02-0.png",
+      "tmp\\video-hkustgz\\scene-02-1.png",
+      "tmp\\video-hkustgz\\scene-02-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-03-0.png",
+      "tmp\\video-hkustgz\\scene-03-1.png",
+      "tmp\\video-hkustgz\\scene-03-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-04-0.png",
+      "tmp\\video-hkustgz\\scene-04-1.png",
+      "tmp\\video-hkustgz\\scene-04-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-05-0.png",
+      "tmp\\video-hkustgz\\scene-05-1.png",
+      "tmp\\video-hkustgz\\scene-05-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-06-0.png",
+      "tmp\\video-hkustgz\\scene-06-1.png",
+      "tmp\\video-hkustgz\\scene-06-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-07-0.png",
+      "tmp\\video-hkustgz\\scene-07-1.png",
+      "tmp\\video-hkustgz\\scene-07-2.png"
+    ],
+    [
+      "tmp\\video-hkustgz\\scene-08-0.png",
+      "tmp\\video-hkustgz\\scene-08-1.png",
+      "tmp\\video-hkustgz\\scene-08-2.png"
+    ]
+  ],
+  "source_voice_seconds": [
+    17.04,
+    23.92,
+    26.56,
+    34.56,
+    32.4,
+    22.32,
+    24.8,
+    25.12,
+    22.64
+  ],
+  "global_tempo": 1.0,
+  "scene_frame_counts": [
+    537,
+    752,
+    834,
+    1084,
+    1016,
+    702,
+    780,
+    789,
+    706
+  ],
+  "scene_seconds": [
+    17.9,
+    25.066666666666666,
+    27.8,
+    36.13333333333333,
+    33.86666666666667,
+    23.4,
+    26.0,
+    26.3,
+    23.533333333333335
+  ],
+  "pcm_master_seconds": 240.0
+}

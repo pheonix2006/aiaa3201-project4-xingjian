@@ -1,0 +1,11 @@
+{
+  "sha256": "84ce2c5128babcc412fb76b0e0734107293698c90b0824490c11d547fbc3b944",
+  "bytes": 11038055,
+  "full_decode": "passed",
+  "subtitle_count": 51,
+  "shortest_subtitle_seconds": 1.4248388704819277,
+  "subtitle_overlaps": 0,
+  "global_tempo": 1.0,
+  "integrated_loudness_lufs": -16.54,
+  "true_peak_db": -4.3
+}
