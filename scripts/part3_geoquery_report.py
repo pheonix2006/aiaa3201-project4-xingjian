@@ -100,6 +100,33 @@ def montage(output, scene, run, manifest):
     plt.close(figure)
 
 
+def final_comparison(output, scene, run, split, manifest):
+    tests = manifest["test"]
+    columns = (
+        ("Same-view reference", split / "test"),
+        ("Real only · Round 2", run / "control2/heldout"),
+        ("Direct · Round 2", run / "direct2/heldout"),
+        ("Weighted · Round 2", run / "weighted2/heldout"),
+    )
+    figure, axes = plt.subplots(3, 4, figsize=(9.5, 6.5), constrained_layout=True)
+    for row, name in enumerate((tests[0], tests[len(tests) // 2], tests[-1])):
+        for col, (title, directory) in enumerate(columns):
+            axis = axes[row, col]
+            with Image.open(directory / name) as im:
+                axis.imshow(im, aspect="equal")
+            axis.set_xticks([])
+            axis.set_yticks([])
+            for spine in axis.spines.values():
+                spine.set_visible(False)
+            if row == 0:
+                axis.set_title(title)
+            if col == 0:
+                axis.text(.015, .035, name, transform=axis.transAxes, fontsize=8, color="white",
+                          bbox={"facecolor": "black", "alpha": .65, "edgecolor": "none", "pad": 2})
+    figure.savefig(output / f"{scene}_main_comparison.jpg", dpi=150)
+    plt.close(figure)
+
+
 def generation_montage(output, scene, run):
     figure, axes = plt.subplots(2, 3, figsize=(6, 4), constrained_layout=True)
     for row, (generation, fit) in enumerate((("generation1", "weighted1"), ("weighted_generation2", "weighted2"))):
@@ -236,6 +263,7 @@ def main():
             comparisons.append(row)
         details[scene] = {"scores": evaluations, "fit": arms, "generated": generated}
         montage(args.output, scene, run, manifest)
+        final_comparison(args.output, scene, run, split, manifest)
         generation_montage(args.output, scene, run)
     save_csv(args.output / "scores.csv", scores)
     save_csv(args.output / "heldout_per_view.csv", per_view)
