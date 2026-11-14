@@ -1,0 +1,12 @@
+{
+  "source_sha256": "3ac78edb35ba267a19855b4041c8c07eef44f4c8df1cc5bd486843f86ae17ce1",
+  "compact_sha256": "c8d8866df9da921994b276b7e66600d0965b02447f5ed13b66905a333a75fed9",
+  "compact_bytes": 1742615867,
+  "selected_keys": [
+    "rank_vae",
+    "vae_lora_target_modules",
+    "state_dict_vae",
+    "state_dict_unet",
+    "state_dict_geo_modules"
+  ]
+}

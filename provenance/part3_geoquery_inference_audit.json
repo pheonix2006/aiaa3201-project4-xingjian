@@ -1,0 +1,35 @@
+{
+  "exact_tensor_bytes_dtype_shape_match": true,
+  "fields": {
+    "rank_vae": {
+      "tensors": 0,
+      "bytes": 0,
+      "metadata_values": 1
+    },
+    "vae_lora_target_modules": {
+      "tensors": 0,
+      "bytes": 0,
+      "metadata_values": 1
+    },
+    "state_dict_vae": {
+      "tensors": 90,
+      "bytes": 2030904,
+      "metadata_values": 0
+    },
+    "state_dict_unet": {
+      "tensors": 686,
+      "bytes": 1731821448,
+      "metadata_values": 0
+    },
+    "state_dict_geo_modules": {
+      "tensors": 34,
+      "bytes": 8437764,
+      "metadata_values": 0
+    }
+  },
+  "omitted": [
+    "optimizer"
+  ],
+  "reason": "The upstream GeoQuery constructor and inference path never consume optimizer state.",
+  "checkpoint_dtype_conversion": false
+}
