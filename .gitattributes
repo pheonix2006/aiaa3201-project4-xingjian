@@ -4,3 +4,6 @@
 *.patch text eol=lf
 *.pdf binary
 *.mp4 binary
+results/part3_geoquery_*/audit/** -text
+provenance/part3_geoquery_frozen.json -text
+provenance/part3_*.sha256 -text
