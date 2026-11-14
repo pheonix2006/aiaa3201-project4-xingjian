@@ -28,6 +28,16 @@ for directory in poses scene dataloaders; do
 done
 cp "$project/src/source_manifest.json" "$run/"
 nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv
+if [[ -n "${RE10K_BUDGET_ARM:-}" ]]; then
+    (
+        cd "$run"
+        PYTHONPATH="$project/src/i3dgs:$PYTHONPATH" \
+            python -u "$project/scripts/part2_re10k_budget.py" -s "$split/$mode" -m "$run" \
+            --viewer_mode none --test_hold -1 --num_iterations 30 \
+            --da3_model_dir "$project/models/DA3-BASE" --save_keyframes --display_runtimes
+    )
+    exit 0
+fi
 python -u "$project/scripts/part2_train.py" -s "$split/$mode" -m "$run" \
   --viewer_mode none --test_hold -1 --num_iterations 30 \
   --da3_model_dir "$project/models/DA3-BASE" --save_keyframes --display_runtimes
