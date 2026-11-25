@@ -1,5 +1,11 @@
 # 第四题个人实验管线
 
+## 11/25 论文、图册与 Truck 增点复核
+
+原两轮 GeoQuery 结果已与队友的监督配平、深度与增点消融、花坛四种子复核整合为[CVPR 格式英文审核稿](output/paper-review/paper.pdf)。逐图可追溯的[中文读图手册](output/paper-review/实验读图手册.pdf)与[论文插图](output/paper-review/读图与文件说明.md)供组员使用。按固定时间序制作了四场景131相机×4列的77.5秒同步渲染[演示](output/paper-review/demo/novel-views.mp4)。
+
+复用 Truck 9 输入、8 注册、32 测试与冻结的2,000步场景，比较 Depth/Seeded 各两轮500次更新（种子2001/2002）。课程 A30 队列两台节点无可分配GPU。先在本机RTX 4070 Laptop的临时WSL副本完成原CUDA内核验证和20步训练侧小试，暂停未获卡的30896，再在4070上完成正式训练与同机重评。160张渲染和全部逐图分数均已核验。两轮各加入4,096个高斯，58,090→66,282。第二轮 Seeded−Depth：PSNR −0.018331 dB、SSIM −0.002017、LPIPS −0.002177，改善张数10/7/22。花坛感知方向在 Truck 上同向但幅度较小，单组配对，固定中间视角仍存在大片漂浮遮挡。正式执行151.38秒；30896自等待态取消，未占A30。工程、指标、计时、固定视角及点位证据见[核验说明](output/paper-review/evidence/truck/README.md)。尚待本人审核、整理公开发布与Canvas交付。
+
 ## 11/14 本机完整报告交付
 
 三部分与室内预算诊断已整合为[27页中文理解报告](output/pdf/题四完整研究与实验报告.pdf)，源稿为[完整研究报告](docs/完整研究报告.md)。第三部分三个规定场景加Truck，28个检查点、917条逐图指标已在本机独立重算均值、成对差值及改善张数；14张摘要图解码、归档SHA256均通过。代码与最终证据均回收至个人目录，GPU任务全部结束。核验记录见`provenance/part3_final_local_verification.json`和`provenance/part3_preflight_review_20261114.md`。

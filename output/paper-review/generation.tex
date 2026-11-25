@@ -86,3 +86,13 @@ Across four paired seeds, the mean round-2 LPIPS difference (Seeded minus Depth)
 
 
 
+\paragraph{Transferring the insertion rule to Truck.}
+We repeat the Depth--Seeded comparison on the extra Truck scene with the Garden settings and one pair of seeds (2001/2002). Nine training inputs yield eight registered cameras. Starting from the same 58,090 Gaussians, Seeded adds 4,096 per round and reaches 66,282. All five states (start and both branches after each round) are evaluated on the same RTX 4070 Laptop GPU at 32 withheld cameras, giving 160 scored renderings. The experimental run takes 151.38 seconds excluding preflight.
+
+After round 1, insertion lowers mean LPIPS by 0.001601 relative to Depth, with 24/32 favorable views. After round 2, Depth reaches 11.208 dB / 0.24446 / 0.62241 (PSNR / SSIM / LPIPS), and Seeded reaches 11.190 / 0.24244 / 0.62023. Their paired differences are $-0.01833$ dB, $-0.00202$ and $-0.002177$; 22/32 views favor Seeded in LPIPS. The smaller perceptual gain on Truck transfers the direction of the Garden result for this seed pair, while PSNR and SSIM both decline. Figure~\ref{fig:truck} preserves the challenging middle evaluation view.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{paper-assets/truck-fixed.pdf}
+\caption{Truck at the fixed first, middle and last test cameras. Observed RGB, the sparse start, and the two round-2 models share the same crop. The middle view remains severely distorted in both branches.}\label{fig:truck}
+\end{figure}
+

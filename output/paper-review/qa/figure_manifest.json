@@ -94,5 +94,29 @@
       1400
     ],
     "sha256": "6e02e557b67f37d9a3ec435c0558fbc38a3fdebe6852d4a2aadbccc728fe708a"
+  },
+  "truck_fixed": {
+    "source": "../evidence/truck/truck_fixed.pdf",
+    "size_pt": [
+      745.6795043945312,
+      348.6607971191406
+    ],
+    "png_pixels": [
+      2071,
+      968
+    ],
+    "sha256": "46d65c788953a70d857fed5c5ff220061f2121abcccec5b6af1be16022dfbde0"
+  },
+  "truck_points": {
+    "source": "../evidence/truck/truck_points.pdf",
+    "size_pt": [
+      586.9292602539062,
+      267.5995178222656
+    ],
+    "png_pixels": [
+      1712,
+      780
+    ],
+    "sha256": "508d7661048971e3d5b0ee4fb70ac41cc946b9428c026bb75c8834d6867e5a1c"
   }
 }
