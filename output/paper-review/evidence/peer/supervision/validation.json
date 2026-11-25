@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "render_count": 786,
+  "models": 24,
+  "checks": [
+    "PNG decoded",
+    "RGB and dimensions",
+    "frozen test list",
+    "finite metrics",
+    "means recomputed"
+  ],
+  "groups": [
+    {
+      "scene": "Re10k-1",
+      "stage": "replay1",
+      "count": 35
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "replay2",
+      "count": 35
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "anchored1",
+      "count": 35
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "anchored2",
+      "count": 35
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "appearance1",
+      "count": 35
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "appearance2",
+      "count": 35
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "replay1",
+      "count": 25
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "replay2",
+      "count": 25
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "anchored1",
+      "count": 25
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "anchored2",
+      "count": 25
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "appearance1",
+      "count": 25
+    },
+    {
+      "scene": "Waymo-405841",
+      "stage": "appearance2",
+      "count": 25
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "replay1",
+      "count": 39
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "replay2",
+      "count": 39
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "anchored1",
+      "count": 39
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "anchored2",
+      "count": 39
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "appearance1",
+      "count": 39
+    },
+    {
+      "scene": "Dl3dv-2",
+      "stage": "appearance2",
+      "count": 39
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "replay1",
+      "count": 32
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "replay2",
+      "count": 32
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "anchored1",
+      "count": 32
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "anchored2",
+      "count": 32
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "appearance1",
+      "count": 32
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "appearance2",
+      "count": 32
+    }
+  ]
+}

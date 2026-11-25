@@ -1,6 +1,8 @@
 # AIAA3201 Project 4 — Xingjian
 
-李行健的第四题个人探索工作区。与队友原工程分开保存代码、实验与进度；当前与第二题并行探索，尚未确定最终选题。
+本组选择题目四，研究从稀疏照片恢复三维场景。此目录保存李行健负责的代码、核验记录与两位组员共同审核的论文材料，队友的原始工程另行保存。
+
+2026-11-25 审核入口：[英文论文](output/paper-review/paper.pdf) · [可独立编译的源码](output/paper-review/paper-source.zip) · [中文读图手册](output/paper-review/实验读图手册.pdf) · [四场景同轨迹渲染演示](output/paper-review/demo/novel-views.mp4)。各图的读法和证据位置见[插图目录](output/paper-review/读图与文件说明.md)。
 
 - [要求与进度](docs/requirements-progress.md)
 - [短执行计划](pipeline.md)

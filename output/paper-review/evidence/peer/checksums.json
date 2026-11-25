@@ -1,0 +1,106 @@
+{
+  "geometry/scores.csv": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/scores.csv",
+    "sha256": "25b6afb4c17cc39958574140ded0f9bb74238d83f0eb9b881b18bc144dc73b14"
+  },
+  "geometry/comparisons.csv": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/comparisons.csv",
+    "sha256": "ed8b620e8f955f89633519639470092cfdd8f100f35b55c025235da3f4e0e085"
+  },
+  "geometry/per_view.csv": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/per_view.csv",
+    "sha256": "f4ccf1849210e2fb11b55449c3ee80d62338d65db173216d9bb22463c2d73c73"
+  },
+  "geometry/seeding.csv": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/seeding.csv",
+    "sha256": "a9a08ff89ce6107083e59967a885b88129b1a7d53ee69e3401f2c492eb41806a"
+  },
+  "geometry/validation.json": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/validation.json",
+    "sha256": "cc7de0668564d21f948b8c6d3b4b62363e509d9f53f35e8db693ed290b38a061"
+  },
+  "geometry/Dl3dv-2_comparison.jpg": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/Dl3dv-2_comparison.jpg",
+    "sha256": "b1c164dfbc87cce293378b65258a40eef65b02bf6fcf347dfc6cd6f4198287ae"
+  },
+  "geometry/Waymo-405841_comparison.jpg": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/Waymo-405841_comparison.jpg",
+    "sha256": "d0ae6996b23aeba849e188a1e191750622b508d7260478c07cbf79d241899588"
+  },
+  "geometry/findings_zh.md": {
+    "source": "aiaa3201_phase3_geometry_20261117/results/findings_zh.md",
+    "sha256": "5cd8bccf76ba50cafdf57982ae3f5991904dc0479986634f788729074f19bd92"
+  },
+  "recheck/aggregate.csv": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/aggregate.csv",
+    "sha256": "b6f777e713494e8f1534d2cdd4a2cf277f2896e8cb0d8c4125bd8c2cbcef6bf0"
+  },
+  "recheck/paired.csv": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/paired.csv",
+    "sha256": "998e058b1a6ab053632b671436ab0c93d62136893c00dbdc5fbaa6d0433e852a"
+  },
+  "recheck/per_view.csv": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/per_view.csv",
+    "sha256": "051b5bbf8b882a00c7e544252ad4a2346230ffb6c1c32f3944c7aab77658d5bc"
+  },
+  "recheck/scores.csv": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/scores.csv",
+    "sha256": "90be79a406dd0bf3b14082c869d526253fee2c43e8e6755d8a4ed99cb1dfcbb3"
+  },
+  "recheck/view_sets.json": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/view_sets.json",
+    "sha256": "df260f96218e3e66fb46d3cda00920481beff3eeb8877768f29808043229dcc3"
+  },
+  "recheck/validation.json": {
+    "source": "aiaa3201_phase3_geometry_recheck_20261118/results/validation.json",
+    "sha256": "82b435a391e88feb9d2048c39d6ba01a7389731cab5f108fa5b8e23a9beb7504"
+  },
+  "supervision/scores.csv": {
+    "source": "aiaa3201_phase3_explore_20261117/results/scores.csv",
+    "sha256": "d5d6a11ede89cd6350ec319e6338d8043d73603742f929e157208ea5dd0a0d76"
+  },
+  "supervision/differences.csv": {
+    "source": "aiaa3201_phase3_explore_20261117/results/differences.csv",
+    "sha256": "151b3d03a392f8c5b40ec6609abf1f85e74467bfe285ffa511364c120a6582f5"
+  },
+  "supervision/per_view.csv": {
+    "source": "aiaa3201_phase3_explore_20261117/results/per_view.csv",
+    "sha256": "216fa10892f8fc7c9cd0af436fd9bc06f686e3af1d0c5af8ea7765730c7e73cd"
+  },
+  "supervision/validation.json": {
+    "source": "aiaa3201_phase3_explore_20261117/results/validation.json",
+    "sha256": "0ca0d0f635b7d1468a6425568d1922ae744bebf1264d4f3d9316023f2576bfab"
+  },
+  "fixed_views/Dl3dv-2/reference/frame_00153.png": {
+    "source": "xingjian/project4/runs/part2_Dl3dv-2_split_v1/test/frame_00153.png",
+    "sha256": "b61a66f368d0b119d03f337f676217132d05c6f4a707ccf01e469697ed601545"
+  },
+  "fixed_views/Dl3dv-2/depth2/frame_00153.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Dl3dv-2/depth2/heldout/frame_00153.png",
+    "sha256": "890198e42944913dd8245240543a244ba659b0a8d11171228f7cd3a6dd93c889"
+  },
+  "fixed_views/Dl3dv-2/seeded2/frame_00153.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Dl3dv-2/seeded2/heldout/frame_00153.png",
+    "sha256": "0e56f9cbc5468d99c687db96dfbf130b06e12492002f9692c9876b507386ad0a"
+  },
+  "fixed_views/Dl3dv-2/generated2/frame_00153.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Dl3dv-2/generated2/heldout/frame_00153.png",
+    "sha256": "9d145e468ac65dfa7772a817a5ec9d75bd25e9f8bce51473bf976c6b2a81ca3f"
+  },
+  "fixed_views/Waymo-405841/reference/000192.png": {
+    "source": "xingjian/project4/runs/part2_Waymo-405841_split_v1/test/000192.png",
+    "sha256": "e1bfb889f11c1a04eed89ec6f7ea5b84a3d010cb8e90b33efa44bdd65ea08a3d"
+  },
+  "fixed_views/Waymo-405841/depth2/000192.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Waymo-405841/depth2/heldout/000192.png",
+    "sha256": "799f1492061b05e462b3100c1da0d799853ef416b18974a286d808fb5a0dc128"
+  },
+  "fixed_views/Waymo-405841/seeded2/000192.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Waymo-405841/seeded2/heldout/000192.png",
+    "sha256": "6751edbfd3c72ee27e331b93f37739af70763c2ebf804427fd72c59cf02e4beb"
+  },
+  "fixed_views/Waymo-405841/generated2/000192.png": {
+    "source": "aiaa3201_phase3_geometry_20261117/runs/final_v1/Waymo-405841/generated2/heldout/000192.png",
+    "sha256": "66585e65163d5c1da778dd5608d0b34e5cc670085ae966d46af84a67c0f31b1b"
+  }
+}

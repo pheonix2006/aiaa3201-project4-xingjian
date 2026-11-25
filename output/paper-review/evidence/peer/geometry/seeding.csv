@@ -1,0 +1,13 @@
+scene,branch,round,before,added,after,candidates,cross_view_supported,max_new,source
+Re10k-1,seeded,1,26886,4096,30982,16384,4636,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Re10k-1_base_20261114/sparse/continued
+Re10k-1,seeded,2,30982,3193,34175,16384,3885,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Re10k-1/seeded1
+Re10k-1,generated,1,26886,4096,30982,16384,4636,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Re10k-1_base_20261114/sparse/continued
+Re10k-1,generated,2,30982,3192,34174,16384,3894,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Re10k-1/generated1
+Waymo-405841,seeded,1,41368,4096,45464,61440,14911,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Waymo-405841_base_20261114/sparse/continued
+Waymo-405841,seeded,2,45464,4096,49560,61440,15266,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Waymo-405841/seeded1
+Waymo-405841,generated,1,41368,4096,45464,61440,14911,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Waymo-405841_base_20261114/sparse/continued
+Waymo-405841,generated,2,45464,4096,49560,61440,15010,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Waymo-405841/generated1
+Dl3dv-2,seeded,1,38269,4096,42365,45056,11112,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Dl3dv-2_base_20261114/sparse/continued
+Dl3dv-2,seeded,2,42365,4096,46461,45056,10160,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Dl3dv-2/seeded1
+Dl3dv-2,generated,1,38269,4096,42365,45056,11112,4096,/hpc/home/aiaa3201_001/xingjian/project4/runs/part3_Dl3dv-2_base_20261114/sparse/continued
+Dl3dv-2,generated,2,42365,4096,46461,45056,9940,4096,/hpc/home/aiaa3201_001/aiaa3201_phase3_geometry_20261117/runs/final_v1/Dl3dv-2/generated1

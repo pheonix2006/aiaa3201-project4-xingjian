@@ -1,0 +1,19 @@
+{
+  "body_pages": 8,
+  "reference_pages": 2,
+  "cited_works": 31,
+  "figures": [
+    "figs/overview.pdf",
+    "figs/budget.pdf",
+    "figs/centers.pdf",
+    "figs/geometry.pdf",
+    "figs/multiseed.pdf",
+    "paper-assets/initialization.pdf",
+    "paper-assets/garden-convergence.png",
+    "paper-assets/density.pdf",
+    "paper-assets/garden-geometry.png",
+    "paper-assets/indoor-loop.pdf"
+  ],
+  "pdf_sha256": "4a59bc16190df67a91972f56af4690e0ad6828da92d8669ac33a445a7794a773",
+  "source_archive_sha256": "e36448d19d94699c010b7a93ac300fda076b3e235feff9ec5b3cb1425173abd4"
+}

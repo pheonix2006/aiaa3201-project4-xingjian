@@ -1,0 +1,16 @@
+{
+  "geometry": {
+    "csv_rows": 792,
+    "score_rows": 27,
+    "paired_comparisons": 24,
+    "means_wins_deltas": "verified",
+    "old_control2_reused_from_prior_artifact": true
+  },
+  "supervision": {
+    "csv_rows": 1441,
+    "score_rows": 44,
+    "paired_comparisons": 32,
+    "means_wins_deltas": "verified",
+    "old_control2_reused_from_prior_artifact": false
+  }
+}

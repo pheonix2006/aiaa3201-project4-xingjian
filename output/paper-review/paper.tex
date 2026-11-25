@@ -1,0 +1,129 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{cvpr}
+\usepackage{microtype}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{CVPR}\def\confYear{2026}\def\paperID{0}
+\newcommand{\Om}{VGGT-$\Omega$}
+\newcommand{\pic}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}
+\title{What Improves a Sparse Gaussian Scene?\\Camera Initialization, Generated Views and Cross-View Point Insertion}
+\author{Xingjian Li \qquad Xiangnan Gao\\The Hong Kong University of Science and Technology (Guangzhou)}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sparse reconstruction can render a plausible image while placing the underlying surfaces incorrectly. We study how much novel-view quality comes from the initial geometry, additional optimization, restored training views, and an increase in the number of Gaussians. Among four initializers using 64 input images and 2,000 Gaussian updates, VGGT-$\Omega$ leads on the indoor scene, while COLMAP leads on the garden. In a 142-frame unposed indoor sequence, continuing a six-keyframe reconstruction from 30 to 2,000 updates gains 2.19 dB without registering another image. Starting from trained sparse models, two rounds of GeoQuery restoration and scene updates produce scene-dependent changes relative to real-image training. In a separate comparison with matched real-image draws, depth regularization and cross-view-supported Gaussian insertion can be tested individually. Across four paired optimization seeds on the garden, enabling insertion reduces mean perceptual error (LPIPS) by 0.0133 on 39 held-out views and 0.0138 on 24 additional views from the same trajectory. We report where these effects persist and where severe geometric artifacts remain. Code: \url{https://github.com/pheonix2006/aiaa3201-project4-xingjian}.
+\end{abstract}
+
+\section{Introduction}
+Consider reconstructing a dining room from a short handheld video. A tight crop of the table may look convincing from the camera that supplied it. Move the camera towards the doorway and small errors in the depth of the tabletop become visible at its edges. The same image discrepancy can arise from camera misregistration, too few scene updates, or sparse geometry. Each explanation suggests a different intervention. More optimization can improve an undertrained scene; adding another view can help constrain an uncertain region; inserting Gaussians can give a missing surface the capacity to express detail.
+
+We examine these explanations in three linked experiments. First, with 64 images per scene, we estimate the cameras and geometry with a classical pipeline and three feed-forward models, then apply the same downstream optimization budget. Second, we lift the known-pose assumption and follow how a streaming reconstruction accepts images into its map. The indoor sequence provides a diagnostic case: the algorithm reaches its final input before it builds an initial map. This changes how often the map is optimized, a variable that is easy to overlook when reporting the number of inputs.
+
+Third, we give sparsely trained scenes two rounds of additional evidence. At intermediate camera locations, GeoQuery repairs synthesized images. The repaired images supervise the three-dimensional model; its updated renderings form the inputs to the next round. We compare this use of an image prior to real-image replay, depth regularization, and insertion of Gaussians supported by another real view. Evaluating these choices separately matters because the added Gaussians receive their initial colors from real photographs. An improvement in the full pipeline can therefore have a geometric origin even when the generated images contribute little.
+
+\begin{figure*}[t]\centering\pic{figs/overview.pdf}{\textwidth}{.33\textheight}
+\caption{Generating training observations in the indoor scene. The left camera schematic is an ImageGen illustration of midpoint placement. The panels at right show measured outputs at one fixed virtual camera in rounds 1 and 2. The first round's weighted update changes the scene that supplies the second round's input. White confidence values give greater weight to candidate pixels. The virtual viewpoint has no observed RGB target; held-out cameras are evaluated separately.}\label{fig:loop}
+\end{figure*}
+
+\section{Related work}
+\paragraph{Reconstruction and representation.}
+Large collections of photographs can constrain cameras through feature correspondences and bundle adjustment \cite{rome,sfm}. Gaussian splatting (3DGS) represents scene appearance with oriented, colored primitives optimized by differentiable rendering \cite{gs}. Scaffold-GS structures Gaussians around anchors for view-adaptive rendering \cite{scaffold}, while Wavelet-GS decomposes the representation in frequency \cite{wavelet}. We study a simpler capacity change: insert new primitives where the training photos agree on a plausible three-dimensional location. Mip-NeRF 360 \cite{mip} and Tanks and Temples \cite{tanks} illustrate the distinction between evaluating synthesized views and evaluating reconstructed surfaces. Here Truck supplies additional real photographs for view synthesis.
+
+\paragraph{Pose and geometry from images.}
+VGGT, \Om{} and Depth Anything 3 predict cameras or geometry from image collections \cite{vggt,omega,da3}. Permutation-equivariant prediction \cite{pi3} addresses how views enter a shared representation. Geometric Context Transformer and HorizonStream address temporal context in longer streams \cite{gct,horizon}. For the unposed experiments we use i3dgs \cite{i3dgs}, which incrementally registers observations and updates a Gaussian map. S3PO-GS and HI-SLAM2 address scale consistency and the interaction between tracking and mapping \cite{s3po,hislam}. We evaluate pose error separately from image quality since a downstream appearance model can absorb some camera error.
+
+\paragraph{Restoration and sparse geometry.}
+GeoQuery conditions diffusion restoration on a real reference image and a geometric correspondence \cite{geoquery}. Difix3D+ feeds enhanced images back into a reconstruction \cite{difix}; confidence fusion and reconstruction from inconsistent views motivate checking generated evidence before updating the scene \cite{brpo,world}. GenFusion and GSFixer use video priors \cite{genfusion,gsfixer}. TeaCache and SenCache target the inference cost of multistep video diffusion \cite{teacache,sencache}. Our experiments use image restoration. In the geometry study, FSGS motivates point densification with sparse input \cite{fsgs}, and DNGaussian motivates depth regularization \cite{dng}. We adapt these ideas with a monocular depth prior from Depth Anything V2 \cite{dav2} and an explicit cross-view acceptance rule.
+
+\section{Shared protocol}
+\paragraph{Scenes and partitioning.}
+The required sequences show an indoor dining room (Re10k-1), a road (Waymo-405841 \cite{waymo}), and a garden with raised planters (Dl3dv-2 \cite{dl3dv}). We call them Indoor, Road and Garden. Their evaluation sets contain 35, 25 and 39 images. We exclude matching held-out RGB content from the training inputs. For sparse reconstruction we sample every 30th, 10th and 30th frame of the respective source sequences. As an additional dataset we use Truck from Tanks and Temples, with 9 sparse training images and 32 test images. Our sparse reconstruction estimates the cameras from the inputs. Where experiments use multiple optimization seeds, all runs retain the same sparse reconstruction and data partition.
+
+\paragraph{Evaluation.}
+For unposed reconstructions we fit a similarity transform on registered training-camera centers. Reference test cameras specify the viewing positions in this aligned coordinate system. Test RGB supplies the comparison target. We report per-image metrics averaged within each scene: PSNR in dB, SSIM for local structure \cite{ssim} and VGG-based LPIPS for perceptual distance \cite{lpips}. Higher PSNR and SSIM and lower LPIPS are preferable. Pose error is root-mean-square distance between aligned camera centers in the scene's reference coordinates. All paired differences below subtract the named comparator on identical evaluation images. Differences between runs with different sampling budgets have a separate interpretation from within-experiment differences.
+
+\section{Initialization with 64 views}
+Each of four methods receives the same 64 training views for a scene. COLMAP uses feature matching and geometric estimation \cite{sfm}. The VGGT family predicts a common scene frame and camera/point estimates, while DA3-BASE extends the comparison to another depth-and-camera model. We export each estimate into the downstream Gaussian optimizer and run 2,000 updates with seed zero. COLMAP yields 2,120--3,069 initial points; each network exports 99,968. The comparison covers these complete initialization pipelines. Fixing the number of updates does not equalize point counts, input tensor dimensions or initialization costs.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{llrrrrr}\toprule
+Scene & Initializer & PSNR & SSIM & LPIPS & ATE & Init.\ s\\\midrule
+Indoor & COLMAP & 13.90 & .449 & .319 & .0106 & 48.8\\
+& VGGT & 10.77 & .310 & .585 & .0407 & 25.5\\
+& \Om{} & \textbf{18.46} & \textbf{.672} & \textbf{.167} & \textbf{.0087} & 29.2\\
+& DA3 & 11.97 & .343 & .462 & .0504 & 23.2\\\midrule
+Road & COLMAP & \textbf{16.31} & .509 & .519 & \textbf{.620} & 64.4\\
+& VGGT & 16.02 & \textbf{.550} & .564 & .721 & 22.9\\
+& \Om{} & 16.12 & .528 & \textbf{.514} & .646 & 28.9\\
+& DA3 & 14.35 & .492 & .610 & 3.535 & 14.5\\\midrule
+Garden & COLMAP & \textbf{25.12} & \textbf{.832} & \textbf{.250} & \textbf{.0098} & 14.8\\
+& VGGT & 15.75 & .456 & .526 & .0413 & 26.5\\
+& \Om{} & 22.11 & .716 & .326 & .0144 & 26.2\\
+& DA3 & 19.04 & .572 & .406 & .0465 & 26.9\\\bottomrule
+\end{tabular}
+\caption{Initialization comparison. All methods register 64 cameras. ATE is expressed in scene-specific reference units. Initialization time includes input, model loading or classical estimation, and export.}\label{tab:init}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.93\textwidth]{paper-assets/initialization.pdf}
+\caption{Identical held-out camera locations across initializers. In the room (top), \Om{} retains the seating layout and wall boundaries more faithfully than VGGT. The garden (bottom) illustrates the strong classical solution. The panels show the middle of each scene's fixed first/middle/last comparison set.}\label{fig:init}
+\end{figure*}
+
+\paragraph{A scene-dependent ranking.}
+\Om{} leads across all three quality measures indoors (Tab.~\ref{tab:init}). Its PSNR, SSIM and LPIPS each beat both COLMAP and VGGT on all 35 held-out images. The pose estimates follow the same pattern: the median rotation error falls from $4.79^\circ$ with VGGT to $0.85^\circ$ with \Om{}. In Garden, COLMAP leads all image metrics. \Om{} improves on VGGT by 6.36 dB and reduces its rotation error from $0.55^\circ$ to $0.20^\circ$, but remains 3.00 dB below COLMAP. Road gives a different ranking for each measure. For LPIPS, \Om{} beats COLMAP on 14 of 25 views, with a mean margin of about 0.004. Figure~\ref{fig:init} shows the contrasting effect of initialization indoors and outdoors.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{paper-assets/garden-convergence.png}
+\caption{Garden training loss versus update count (left) and elapsed downstream optimization time (right). COLMAP gives the lowest final training loss and leads held-out image quality on this scene.}\label{fig:loss}
+\end{figure}
+\paragraph{Convergence and cost.}
+The Garden loss curves in Fig.~\ref{fig:loss} distinguish time spent fitting Gaussians from initialization time. Across all scenes the measured end-to-end sum of initialization, downstream training and evaluation takes approximately 31--83 seconds for COLMAP. Neural initialization uses one NVIDIA A30, while COLMAP uses four CPU threads. VGGT allocates 8.47--9.69 GiB at initialization, \Om{} 9.11--9.13 GiB, and DA3 3.41--4.76 GiB. The \Om{} configuration processes $512\times336$ on Road versus $420\times280$ for VGGT/DA3, a 46\% pixel-count difference. Timings describe the configurations as used and exclude queue waits.
+
+\section{Unposed reconstruction and update budget}
+We then run i3dgs under its native update schedule on the full and sparse inputs, jointly estimating motion and updating the scene. The native schedule attaches a block of updates to an event: creating the initial map triggers one block for the whole bootstrap batch. Each subsequently accepted keyframe triggers another. This distinction separates the number of images registered in the initial event from the number of times the optimizer runs.
+
+\begin{table}[t]\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrr}\toprule
+Scene & Input & $n$ & Reg. & PSNR & SSIM & LPIPS & Time (s)\\\midrule
+Indoor & Full & 142 & 6 & 12.55 & .432 & .454 & 31.8\\
+& Sparse & 7 & 4 & 12.29 & .417 & .520 & 96.7\\
+Road & Full & 174 & 31 & 16.10 & .515 & .546 & 98.1\\
+& Sparse & 20 & 10 & 15.56 & .508 & .588 & 62.7\\
+Garden & Full & 267 & 19 & 23.13 & .793 & .312 & 37.0\\
+& Sparse & 11 & 11 & 21.09 & .718 & .396 & 48.0\\\bottomrule
+\end{tabular}
+\caption{Unposed full and sparse runs. Input $n$ and registered keyframes (Reg.) differ substantially in some sequences. Time is measured reconstruction duration, excluding queue and evaluation.}\label{tab:p2}
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=.9\linewidth]{paper-assets/density.pdf}
+\caption{Indoor native runs, evaluated at the first and last held-out camera. Both reconstructions leave visible gaps near the first camera. The full run receives 142 images but registers only six.}\label{fig:density}
+\end{figure}
+\paragraph{Coverage and pose.}
+Full inputs improve all three mean image metrics on each sequence (Tab.~\ref{tab:p2}), with full-minus-sparse PSNR gains of 0.25/0.54/2.04 dB on Indoor/Road/Garden. The Road average masks large view-to-view variation: only 10 of 25 views favor the full model in PSNR. While the full Road system bootstraps on input 26 of 174 and adds 23 keyframes, the full Indoor system initializes on input 142 of 142 and accepts no subsequent observations (Fig.~\ref{fig:density}). Garden bootstraps on input 103 of 267 and adds 11 keyframes. Input counts alone do not describe the coverage seen by the trained map.
+
+For trajectory comparison, the intersection of registered cameras matters. On five shared Road positions, ATE is 0.479 for full inputs and 0.571 for sparse inputs. Indoor and Garden each have only one common registered camera, insufficient for the same alignment. The spatial layout of the Garden cameras and primitives is shown in Fig.~\ref{fig:geommap}; it describes the support of the estimated map. Without a reference surface, primitive count and projected area cannot establish geometric completeness.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{paper-assets/garden-geometry.png}
+\caption{Garden camera and Gaussian distributions under the same projection and crop. Gray denotes the reference trajectory, blue estimated cameras, and colored marks Gaussian centers. Points outside the crop do not measure missing surface area.}\label{fig:geommap}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\pic{figs/budget.pdf}{\textwidth}{.205\textheight}
+\caption{The indoor displacement threshold changes when the map starts and how often i3dgs updates it. At a common total of 2,000 Gaussian updates, the original 25-pixel gate produces the higher held-out PSNR.}\label{fig:budget}
+\end{figure*}
+\paragraph{Indoor diagnosis.}
+With 256-pixel-square images the default minimum displacement gate is 25 pixels. We rerun the full Indoor sequence at that gate (B), and at 7.24 pixels (C), the image-relative component of the gate. Figure~\ref{fig:budget} follows each run. We save the native checkpoint and continue within the same process to exactly 2,000 total Gaussian updates, retaining the native pose and exposure rules. At the default gate, six bootstrap keyframes trigger 30 updates. The rerun reproduces the original PSNR within 0.062 dB. With the lower gate, eight bootstrap keyframes arrive by input 87, followed by five accepted increments; six events give 180 native updates in all.
+
+Continuing B increases PSNR from 12.483 to 14.678 dB, raises SSIM from 0.4290 to 0.4829, and lowers LPIPS from 0.4532 to 0.3035. LPIPS improves on all 35 test images. At equal update count, C reaches 13.240 dB, 1.438 dB below B despite earlier map creation and seven more keyframes. Changing the gate also changes the registered poses, initial map and sampling distribution. We therefore carry a well-optimized \emph{sparse} baseline into the generation experiments. B itself used the full input sequence.
+
+\input{generation}
+\input{discussion}
+\onecolumn\twocolumn\raggedbottom
+{\small\input{references}}
+\end{document}
+
+
+

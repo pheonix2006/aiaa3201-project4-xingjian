@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "models": 24,
+  "renders": 792,
+  "checks": [
+    "PNG decode RGB size names",
+    "finite metrics",
+    "means checked"
+  ]
+}

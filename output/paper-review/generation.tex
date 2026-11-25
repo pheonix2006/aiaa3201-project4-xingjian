@@ -1,0 +1,88 @@
+\section{Two rounds of generated supervision}
+
+\paragraph{Virtual camera, restoration and update.}
+We train each sparse i3dgs scene to 2,000 actual Gaussian updates before forking branches. Registered views number 4/7 for Indoor, 10/20 for Road, 11/11 for Garden, and 8/9 for Truck. Observations without registered cameras are excluded from generation and replay. Between each time-adjacent pair of registered poses, we average the camera positions and interpolate the rotations on the unit sphere, producing 3, 9, 10 and 7 virtual views per round. Figure~\ref{fig:loop} shows this process for Indoor. The midpoint policy provides a bounded interpolation test, with no claim to active view planning.
+
+GeoQuery receives the current virtual rendering, a neighboring real image, estimated camera parameters, and a reference depth map. Reference depth is an effective optical-axis depth obtained from rendered opacity divided by accumulated inverse depth. Pixels with opacity below 0.75 carry invalid depth. Of the two neighboring training images we use the one with more depth-consistent reprojected pixels as the restoration reference. Both neighbors contribute evidence to the confidence check. The restorer's parameters remain fixed. The scene's Gaussian positions, scales, orientations, opacities and colors can change. Each round starts a fresh Gaussian optimizer with the cameras held fixed.
+
+\paragraph{Three branches with equal update counts.}
+All branches start from the same sparse checkpoint. For each 500-update round, \emph{real only} samples 500 real images. \emph{Direct} and \emph{weighted} use 350 draws from registered real images and 150 draws from restored midpoint images. Direct assigns the full synthetic image a loss coefficient of 0.30. Weighted adds a pixel confidence: depth should agree within 12\%; for compatible projections the weight decreases linearly with the larger color error over supporting neighbors, reaching zero at normalized RGB error 0.22. Geometric conflicts and unsupported occlusions receive zero weight. Pixels without a valid depth projection receive weight 0.15. The loss averages over the image, so the total synthetic gradient also falls as more pixels are rejected.
+
+Both fusion arms use the same first-round generated images. After one round each arm renders its own updated scene, recomputes reference selection and produces a fresh synthetic batch. We compare all seven saved models per scene (one starting model and three branches at two later stages). Across four scenes this yields 917 renders at 131 physical evaluation views. Generating and rerendering change the scene; scoring these models on real held-out photographs assesses whether the change helps a previously unseen camera.
+
+\begin{table*}[t]\centering\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+&\multicolumn{3}{c}{Weighted fusion, LPIPS $\downarrow$}&\multicolumn{2}{c}{Direct minus real only, R2}&\multicolumn{3}{c}{Weighted minus real only, R2}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Scene & Start & Round 1 & Round 2 & $\Delta$PSNR & $\Delta$LPIPS & $\Delta$PSNR & $\Delta$SSIM & $\Delta$LPIPS\\\midrule
+Indoor & .4182 & .4063 & .4042 & +.065 & +.0036 & +.018 & +.00295 & +.00195\\
+Road & .5290 & .5267 & .5262 & $-$.177 & +.0008 & $-$.136 & +.00096 & +.00025\\
+Garden & .2378 & .2327 & .2273 & +.001 & +.0029 & $-$.014 & +.00142 & +.00287\\
+Truck & .6260 & .6241 & .6236 & +.124 & +.0003 & +.031 & +.00375 & $-$.00119\\\bottomrule
+\end{tabular}
+\caption{Fixed-topology GeoQuery loop. Left: LPIPS over the 2,000-, 2,500- and 3,000-update checkpoints. Right: differences relative to the real-only branch at 3,000 updates. Across all four scenes, weighted LPIPS falls from its own start. Relative to the real-only branch, its mean improves only on Truck.}\label{tab:loop}
+\end{table*}
+\paragraph{Which comparison changes the answer?}
+Weighted fusion reduces LPIPS relative to the initial model in each scene (Tab.~\ref{tab:loop}). Continued real-image optimization also reduces LPIPS. At 3,000 updates the three mandatory scenes show a small increase in mean LPIPS compared with real-only optimization. Road benefits from weighting compared with direct fusion ($+0.041$ dB), yet both remain below the real-only PSNR. Truck's weighted branch improves all three means compared with real-only round 2. Its PSNR of 11.223 dB is still below the 11.280 dB starting point, since the real-only control declines to 11.193 dB. Reporting both comparators distinguishes an absolute gain from a smaller loss under continued training.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{paper-assets/indoor-loop.pdf}
+\caption{Held-out Indoor endpoint (000272) after two rounds. The compared branches use 3,000 updates. The streak across the window and the blurred doorway persist after direct or weighted fusion.}\label{fig:loopend}
+\end{figure}
+\paragraph{Preserving real supervision.}
+Each generated draw in the preceding protocol replaces a real draw. We next give every branch a real observation on every update and perform a second forward/backward pass on 150 of the 500 updates. The auxiliary view may be another real photograph (\emph{Replay}) or a confidence-weighted generated image (\emph{Anchored}). The new weighted loss is normalized by the sum of active weights. A third branch (\emph{Appearance}) applies the generated gradient only to appearance parameters; the matching primary real draw can still change the geometry. All three use the same primary draw order and the same count of auxiliary renders. Generative inference remains an additional cost.
+
+On Indoor, Anchored improves PSNR/SSIM/LPIPS by $+0.095/+0.00336/-0.00105$ relative to Replay at round 2. On Road, the same comparison gives $-0.050/-0.00027/-0.00078$. On Garden, the appearance-only auxiliary gradient yields $+0.020/+0.00096/-0.00079$, whereas on Truck its PSNR falls by 0.115 dB. This comparison changes both loss normalization and the treatment of real supervision relative to the earlier protocol. The results support a benefit for specific configurations and scenes, and leave persistent wide-area artifacts to be addressed by geometry.
+
+\section{Depth and Gaussian insertion}
+We compare four branches with the matched primary and auxiliary budgets. \emph{Plain} uses only real-image training. \emph{Depth} adds a relative-depth constraint. \emph{Seeded} enables insertion at the start of each round. \emph{Generated} also replaces the auxiliary real draw with a GeoQuery observation. Each branch starts from the identical sparse 2,000-update checkpoint of its scene and runs two rounds of 500 updates using seeds 2001 and 2002. Within a branch, point proposals in round 2 come from its own updated model. Generated versus Seeded therefore measures the cumulative effect of replacing auxiliary observations in this evolving pipeline.
+
+\begin{figure*}[t]\centering
+\pic{figs/centers.pdf}{\textwidth}{.215\textheight}
+\caption{Measured point insertion in Garden, round 1. (A) A registered training photograph (frame 00002). (B) Its aligned relative inverse-depth estimate. (C) All 4,096 new centers (orange) and 38,269 original centers, projected to the first two principal axes of the original centers. The limits crop to their 2nd--98th percentiles. The new centers draw support from all 11 registered cameras. Their distribution can be inspected in two dimensions; surface accuracy would require additional geometric references.}\label{fig:centers}
+\end{figure*}
+\begin{figure*}[t]\centering\pic{figs/geometry.pdf}{\textwidth}{.35\textheight}
+\caption{Round-2 held-out renderings. Columns show the real image, Depth, Seeded and Generated. Garden uses the same crop in the fixed middle view (frame 00153); Road shows the full fixed last view (000192). The planter detail provides a local inspection point. Large streaks persist across Road models.}\label{fig:examples}
+\end{figure*}
+
+
+\paragraph{Construction of the prior.}
+Depth Anything V2 Small predicts relative inverse depth from the registered training photographs. Its output has an unknown scale and offset. In baseline regions with opacity above 0.9 we use trimmed least squares to fit a positive scale and shift to the reconstruction's inverse depth estimates. Every fifth step we apply a depth correlation loss with coefficient 0.05, restricted to positions and opacities. Alignment to the baseline provides a working coordinate scale. Errors shared by the prior and the scene may survive the alignment.
+
+\paragraph{Growing the scene.}
+On a four-pixel grid in each training image, we identify regions where the current rendering disagrees with the real image. A pixel together with its aligned depth and estimated training camera gives a candidate point in scene coordinates. We require depth and color support in at least one other registered view, spatially deduplicate supported proposals, and add at most 4,096 Gaussians per round (Fig.~\ref{fig:centers}). Initial colors come from their training photographs. In Garden the model grows from 38,269 to 46,461 Gaussians over two rounds ($+21.4\%$). Both Seeded and Generated may insert primitives; the depth-only comparator retains its original count.
+
+\begin{table}[t]\centering\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{llrrr}\toprule
+Scene & Paired comparison (R2)&$\Delta$PSNR&$\Delta$SSIM&$\Delta$LPIPS\\\midrule
+Indoor & Depth $-$ Plain & $-$.051 & +.00088 & $-$.00065\\
+& Seeded $-$ Depth & $-$.006 & $-$.00062 & $-$.00450\\
+& Generated $-$ Seeded & +.118 & +.00234 & $-$.00113\\\midrule
+Road & Depth $-$ Plain & +.023 & +.00035 & +.00046\\
+& Seeded $-$ Depth & $-$.003 & $-$.00330 & $-$.00211\\
+& Generated $-$ Seeded & +.012 & +.00069 & $-$.00021\\\midrule
+Garden & Depth $-$ Plain & +.006 & +.00005 & $-$.00007\\
+& Seeded $-$ Depth & +.016 & +.00088 & \textbf{$-$.01440}\\
+& Generated $-$ Seeded & +.025 & +.00116 & +.00130\\\bottomrule
+\end{tabular}
+\caption{Geometry ablation at equal update count. Each row changes the named component relative to its within-experiment comparator. Negative $\Delta$LPIPS means lower perceptual error.}\label{tab:abl}
+\end{table}
+
+\begin{figure*}[t]\centering\pic{figs/multiseed.pdf}{\textwidth}{.27\textheight}
+\caption{Garden paired seed check. Left: signed second-round LPIPS differences by seed pair. Right: empirical distribution of per-view differences across each set, with four observations of each physical view. Negative values favor insertion.}\label{fig:repeat}
+\end{figure*}
+
+\paragraph{Garden and Road reveal different effects.}
+The Depth branch alone changes Garden LPIPS by $-0.00007$. Enabling point insertion lowers it from 0.22448 to 0.21008 on average; all 39 test views improve. Adding generated supervision to this geometry then raises LPIPS slightly to 0.21138 while improving PSNR and SSIM (Tab.~\ref{tab:abl}). On Indoor, generated supervision on top of insertion improves all three metrics compared with Seeded. The gains on Road are small and the final SSIM remains below Plain. Qualitative results in Fig.~\ref{fig:examples} retain both the Garden detail and Road failure.
+
+
+
+\paragraph{Repeatability in Garden.}
+After identifying the Garden effect, we repeat Depth and Seeded with three additional paired seeds (3001/3002, 4001/4002 and 5001/5002). We also sample 24 development views uniformly in temporal order from 256 eligible cameras, excluding decoded RGB duplicates of both the 11 sparse inputs and the old 39 held-out views. The 16 saved checkpoints are each scored at 63 camera positions, yielding 1,008 renders. These views belong to the same scene and trajectory; the development views could have appeared in earlier dense-input work.
+
+Across four paired seeds, the mean round-2 LPIPS difference (Seeded minus Depth) is $-0.01330\pm0.00113$ on the original views and $-0.01377\pm0.00123$ on development views (sample standard deviations across seeds). Pooling paired renderings gives improvements on 156/156 and 95/96 seed--view pairs, respectively (Fig.~\ref{fig:repeat}). Each physical view appears four times. Restricting to the three newly run seeds gives mean differences of $-0.01293$ and $-0.01353$. The mean PSNR improvements are about 0.03 dB. Variation of sampling after initialization leaves the common starting model, depth predictor and camera estimates unchanged.
+
+
+

@@ -1,0 +1,803 @@
+{
+  "decoded_frames": 1860,
+  "fps": 24,
+  "seconds": 77.5,
+  "heldout_cameras": 131,
+  "panels_per_camera": 4,
+  "source_pngs_verified_sha256": 524,
+  "video_sha256": "9416783783d1ee275e3f39903fe7d9ce79e7e2b9de2e35be3506a72eb2c7ab6d",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "codec": "H.264",
+  "scheduled_views": [
+    {
+      "scene": "Re10k-1",
+      "name": "00000.png",
+      "start_seconds": 0.0,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00008.png",
+      "start_seconds": 1.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00016.png",
+      "start_seconds": 2.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00024.png",
+      "start_seconds": 2.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00032.png",
+      "start_seconds": 3.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00040.png",
+      "start_seconds": 3.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00048.png",
+      "start_seconds": 4.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00056.png",
+      "start_seconds": 4.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00064.png",
+      "start_seconds": 5.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00072.png",
+      "start_seconds": 5.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00080.png",
+      "start_seconds": 6.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00088.png",
+      "start_seconds": 6.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00096.png",
+      "start_seconds": 7.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00104.png",
+      "start_seconds": 7.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00112.png",
+      "start_seconds": 8.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00120.png",
+      "start_seconds": 8.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00128.png",
+      "start_seconds": 9.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00136.png",
+      "start_seconds": 9.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00144.png",
+      "start_seconds": 11.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00152.png",
+      "start_seconds": 11.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00160.png",
+      "start_seconds": 12.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00168.png",
+      "start_seconds": 12.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00176.png",
+      "start_seconds": 13.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00184.png",
+      "start_seconds": 13.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00192.png",
+      "start_seconds": 14.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00200.png",
+      "start_seconds": 14.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00208.png",
+      "start_seconds": 15.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00216.png",
+      "start_seconds": 15.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00224.png",
+      "start_seconds": 16.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00232.png",
+      "start_seconds": 16.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00240.png",
+      "start_seconds": 17.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00248.png",
+      "start_seconds": 17.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00256.png",
+      "start_seconds": 18.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00264.png",
+      "start_seconds": 18.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Re10k-1",
+      "name": "00272.png",
+      "start_seconds": 19.0,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000000.png",
+      "start_seconds": 20.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000008.png",
+      "start_seconds": 22.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000016.png",
+      "start_seconds": 22.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000024.png",
+      "start_seconds": 23.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000032.png",
+      "start_seconds": 23.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000040.png",
+      "start_seconds": 24.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000048.png",
+      "start_seconds": 24.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000056.png",
+      "start_seconds": 25.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000064.png",
+      "start_seconds": 25.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000072.png",
+      "start_seconds": 26.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000080.png",
+      "start_seconds": 26.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000088.png",
+      "start_seconds": 27.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000096.png",
+      "start_seconds": 27.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000104.png",
+      "start_seconds": 29.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000112.png",
+      "start_seconds": 29.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000120.png",
+      "start_seconds": 30.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000128.png",
+      "start_seconds": 30.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000136.png",
+      "start_seconds": 31.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000144.png",
+      "start_seconds": 31.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000152.png",
+      "start_seconds": 32.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000160.png",
+      "start_seconds": 32.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000168.png",
+      "start_seconds": 33.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000176.png",
+      "start_seconds": 33.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000184.png",
+      "start_seconds": 34.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Waymo-405841",
+      "name": "000192.png",
+      "start_seconds": 34.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00001.png",
+      "start_seconds": 36.0,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00009.png",
+      "start_seconds": 37.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00017.png",
+      "start_seconds": 38.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00025.png",
+      "start_seconds": 38.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00033.png",
+      "start_seconds": 39.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00041.png",
+      "start_seconds": 39.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00049.png",
+      "start_seconds": 40.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00057.png",
+      "start_seconds": 40.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00065.png",
+      "start_seconds": 41.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00073.png",
+      "start_seconds": 41.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00081.png",
+      "start_seconds": 42.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00089.png",
+      "start_seconds": 42.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00097.png",
+      "start_seconds": 43.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00105.png",
+      "start_seconds": 43.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00113.png",
+      "start_seconds": 44.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00121.png",
+      "start_seconds": 44.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00129.png",
+      "start_seconds": 45.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00137.png",
+      "start_seconds": 45.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00145.png",
+      "start_seconds": 46.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00153.png",
+      "start_seconds": 46.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00161.png",
+      "start_seconds": 48.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00169.png",
+      "start_seconds": 48.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00177.png",
+      "start_seconds": 49.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00185.png",
+      "start_seconds": 49.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00193.png",
+      "start_seconds": 50.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00201.png",
+      "start_seconds": 50.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00209.png",
+      "start_seconds": 51.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00217.png",
+      "start_seconds": 51.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00225.png",
+      "start_seconds": 52.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00233.png",
+      "start_seconds": 52.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00241.png",
+      "start_seconds": 53.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00249.png",
+      "start_seconds": 53.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00257.png",
+      "start_seconds": 54.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00265.png",
+      "start_seconds": 54.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00273.png",
+      "start_seconds": 55.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00281.png",
+      "start_seconds": 55.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00289.png",
+      "start_seconds": 56.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00297.png",
+      "start_seconds": 56.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "Dl3dv-2",
+      "name": "frame_00305.png",
+      "start_seconds": 57.0,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000001.png",
+      "start_seconds": 58.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000009.png",
+      "start_seconds": 60.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000017.png",
+      "start_seconds": 60.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000025.png",
+      "start_seconds": 61.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000033.png",
+      "start_seconds": 61.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000041.png",
+      "start_seconds": 62.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000049.png",
+      "start_seconds": 62.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000057.png",
+      "start_seconds": 63.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000065.png",
+      "start_seconds": 63.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000073.png",
+      "start_seconds": 64.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000081.png",
+      "start_seconds": 64.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000089.png",
+      "start_seconds": 65.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000097.png",
+      "start_seconds": 65.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000105.png",
+      "start_seconds": 66.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000113.png",
+      "start_seconds": 66.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000121.png",
+      "start_seconds": 67.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000129.png",
+      "start_seconds": 67.5,
+      "duration_seconds": 1.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000137.png",
+      "start_seconds": 69.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000145.png",
+      "start_seconds": 69.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000153.png",
+      "start_seconds": 70.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000161.png",
+      "start_seconds": 70.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000169.png",
+      "start_seconds": 71.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000177.png",
+      "start_seconds": 71.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000185.png",
+      "start_seconds": 72.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000193.png",
+      "start_seconds": 72.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000201.png",
+      "start_seconds": 73.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000209.png",
+      "start_seconds": 73.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000217.png",
+      "start_seconds": 74.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000225.png",
+      "start_seconds": 74.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000233.png",
+      "start_seconds": 75.0,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000241.png",
+      "start_seconds": 75.5,
+      "duration_seconds": 0.5
+    },
+    {
+      "scene": "TnT-truck",
+      "name": "000249.png",
+      "start_seconds": 76.0,
+      "duration_seconds": 1.5
+    }
+  ],
+  "zip_content_verified": true
+}
