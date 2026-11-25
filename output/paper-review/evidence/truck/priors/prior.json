@@ -1,0 +1,80 @@
+{
+  "registered_training_only": [
+    "000002.png",
+    "000063.png",
+    "000095.png",
+    "000126.png",
+    "000157.png",
+    "000189.png",
+    "000220.png",
+    "000251.png"
+  ],
+  "rows": [
+    {
+      "name": "000002.png",
+      "scale": 0.10439912974834442,
+      "offset": 0.2307581901550293,
+      "fit_pixels": 82944,
+      "training_correlation": 0.6963794827461243,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000063.png",
+      "scale": 0.1951168179512024,
+      "offset": 0.21876567602157593,
+      "fit_pixels": 82944,
+      "training_correlation": 0.8789188861846924,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000095.png",
+      "scale": 0.10803505033254623,
+      "offset": 0.5210493803024292,
+      "fit_pixels": 82944,
+      "training_correlation": 0.33878445625305176,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000126.png",
+      "scale": 0.07955250144004822,
+      "offset": 0.2212744951248169,
+      "fit_pixels": 82944,
+      "training_correlation": 0.660042941570282,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000157.png",
+      "scale": 0.30421656370162964,
+      "offset": 0.11561544239521027,
+      "fit_pixels": 82944,
+      "training_correlation": 0.9532665014266968,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000189.png",
+      "scale": 0.1460886001586914,
+      "offset": 0.31290102005004883,
+      "fit_pixels": 82944,
+      "training_correlation": 0.8241556286811829,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000220.png",
+      "scale": 0.17114558815956116,
+      "offset": 0.298064261674881,
+      "fit_pixels": 82944,
+      "training_correlation": 0.8211418390274048,
+      "positive_fraction": 1.0
+    },
+    {
+      "name": "000251.png",
+      "scale": 0.08696948736906052,
+      "offset": 0.32483208179473877,
+      "fit_pixels": 82944,
+      "training_correlation": 0.6393343806266785,
+      "positive_fraction": 1.0
+    }
+  ],
+  "reference_cameras_used": false,
+  "source": "/home/pheonix/cv-truck-20261125/project/runs/part3_TnT-truck_base_20261114/sparse/continued"
+}

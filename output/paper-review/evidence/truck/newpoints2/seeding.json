@@ -1,0 +1,9 @@
+{
+  "before": 62186,
+  "added": 4096,
+  "after": 66282,
+  "candidates": 41472,
+  "cross_view_supported": 6106,
+  "max_new": 4096,
+  "source": "/home/pheonix/cv-truck-20261125/project/runs/truck_geometry_20261125/seeded1"
+}

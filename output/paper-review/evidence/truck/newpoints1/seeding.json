@@ -1,0 +1,9 @@
+{
+  "before": 58090,
+  "added": 4096,
+  "after": 62186,
+  "candidates": 41472,
+  "cross_view_supported": 6900,
+  "max_new": 4096,
+  "source": "/home/pheonix/cv-truck-20261125/project/runs/part3_TnT-truck_base_20261114/sparse/continued"
+}

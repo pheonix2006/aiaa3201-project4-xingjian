@@ -1,0 +1,84 @@
+{
+  "arm": "replay",
+  "updates": 500,
+  "draws": {
+    "real": {
+      "000220.png": 59,
+      "000251.png": 76,
+      "000095.png": 52,
+      "000189.png": 75,
+      "000063.png": 58,
+      "000157.png": 52,
+      "000126.png": 68,
+      "000002.png": 60
+    },
+    "pseudo": {},
+    "aux_real": {
+      "000002.png": 16,
+      "000095.png": 19,
+      "000251.png": 19,
+      "000126.png": 11,
+      "000157.png": 19,
+      "000189.png": 19,
+      "000220.png": 24,
+      "000063.png": 23
+    }
+  },
+  "auxiliary_count": 150,
+  "train_before": {
+    "mean_mse": 0.000998345589323435,
+    "psnr_of_mean_mse": 30.007190964321957
+  },
+  "train_after": {
+    "mean_mse": 0.000840793683892116,
+    "psnr_of_mean_mse": 30.7531055942166
+  },
+  "depth_weight": 0.05,
+  "depth_interval": 5,
+  "depth_gradient_keys": [
+    "xyz",
+    "opacity"
+  ],
+  "mask_normalized": true,
+  "pseudo_appearance_only": false,
+  "confidence": [],
+  "loss_samples": [
+    {
+      "step": 1,
+      "real_loss": 0.02719946950674057,
+      "aux_loss": 0.0
+    },
+    {
+      "step": 100,
+      "real_loss": 0.03278495371341705,
+      "aux_loss": 0.006917783059179783
+    },
+    {
+      "step": 200,
+      "real_loss": 0.01757456734776497,
+      "aux_loss": 0.003965731710195541
+    },
+    {
+      "step": 300,
+      "real_loss": 0.030968621373176575,
+      "aux_loss": 0.004760455340147018
+    },
+    {
+      "step": 400,
+      "real_loss": 0.019781414419412613,
+      "aux_loss": 0.004166428465396166
+    },
+    {
+      "step": 500,
+      "real_loss": 0.02194451540708542,
+      "aux_loss": 0.0040343874134123325
+    }
+  ],
+  "gaussian_nodes": 66282,
+  "first_pseudo_gradient": null,
+  "mean_absolute_xyz_change": 0.0009360642288811505,
+  "mean_absolute_dc_change": 0.09676580876111984,
+  "seconds": 6.015270403000017,
+  "peak_allocated_gib": 0.1631026268005371,
+  "peak_reserved_gib": 0.55859375
+}
