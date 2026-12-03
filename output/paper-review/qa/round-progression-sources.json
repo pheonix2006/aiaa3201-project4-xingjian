@@ -1,0 +1,125 @@
+{
+  "scores": "results/part3_geoquery_all_20261114/heldout_per_view.csv",
+  "panels": [
+    {
+      "scene": "Re10k-1",
+      "stage": "reference",
+      "view": "00272.png",
+      "source": "runs/part2_Re10k-1_split_v1/test/00272.png",
+      "crop_y_fraction": [
+        0.21,
+        0.82
+      ],
+      "sha256": "c9917d13b71e3def750606506e7a45cac2d7171a2fbecf91c67db6d77b4135c4",
+      "lpips": null
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "reference",
+      "view": "000129.png",
+      "source": "runs/part2_TnT-truck_split_v1/test/000129.png",
+      "crop_y_fraction": [
+        0,
+        1
+      ],
+      "sha256": "62fc12695870cad49d7b14eea5d2f3557f57eafb96185db844708c3873842b0a",
+      "lpips": null
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "base",
+      "view": "00272.png",
+      "source": "runs/part3_Re10k-1_final_20261114/base/heldout/00272.png",
+      "crop_y_fraction": [
+        0.21,
+        0.82
+      ],
+      "sha256": "16f1a8cdff67e773fa84578c3e2d55c635ac24cc1bec8c1c8632fb332babc5f2",
+      "lpips": 0.5296104550361633
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "base",
+      "view": "000129.png",
+      "source": "runs/part3_TnT-truck_final_20261114/base/heldout/000129.png",
+      "crop_y_fraction": [
+        0,
+        1
+      ],
+      "sha256": "6911a57ae90e1ed27fb2a5b4c1e1f0cd48d1a611d18330bb34cd87967ebafacc",
+      "lpips": 0.6534191370010376
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "weighted1",
+      "view": "00272.png",
+      "source": "runs/part3_Re10k-1_final_20261114/weighted1/heldout/00272.png",
+      "crop_y_fraction": [
+        0.21,
+        0.82
+      ],
+      "sha256": "059913f3856f947f9ff030797528379f9b1d1e7c2d7f4f0522d0449c0cc6c5c2",
+      "lpips": 0.528103232383728
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "weighted1",
+      "view": "000129.png",
+      "source": "runs/part3_TnT-truck_final_20261114/weighted1/heldout/000129.png",
+      "crop_y_fraction": [
+        0,
+        1
+      ],
+      "sha256": "b280cc8e3981190222ef0714bd2923a83d77b6207d13e000e0702f6979658390",
+      "lpips": 0.6554610133171082
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "weighted2",
+      "view": "00272.png",
+      "source": "runs/part3_Re10k-1_final_20261114/weighted2/heldout/00272.png",
+      "crop_y_fraction": [
+        0.21,
+        0.82
+      ],
+      "sha256": "3ac15e573dee5fca92b53b990f87375e9c87265832dfa5d206058c1f38fc0cba",
+      "lpips": 0.5242604613304138
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "weighted2",
+      "view": "000129.png",
+      "source": "runs/part3_TnT-truck_final_20261114/weighted2/heldout/000129.png",
+      "crop_y_fraction": [
+        0,
+        1
+      ],
+      "sha256": "917052059c161b84ff90c0e4d41d4b795eb76aa7aba6965d544cd5cacf5db9bc",
+      "lpips": 0.6589289307594299
+    },
+    {
+      "scene": "Re10k-1",
+      "stage": "control2",
+      "view": "00272.png",
+      "source": "runs/part3_Re10k-1_final_20261114/control2/heldout/00272.png",
+      "crop_y_fraction": [
+        0.21,
+        0.82
+      ],
+      "sha256": "a3cd9bff392a76972273ec5b33e1c7ec67dfb523d82ef42f8411404abb97c37f",
+      "lpips": 0.5460097789764404
+    },
+    {
+      "scene": "TnT-truck",
+      "stage": "control2",
+      "view": "000129.png",
+      "source": "runs/part3_TnT-truck_final_20261114/control2/heldout/000129.png",
+      "crop_y_fraction": [
+        0,
+        1
+      ],
+      "sha256": "f06b7ca6b1a37c89fe1890265613548bbbfad2feb68540d063d096d1df786e94",
+      "lpips": 0.6631970405578613
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 \section{Two rounds of generated supervision}
 
 \paragraph{Virtual camera, restoration and update.}
-We train each sparse i3dgs scene to 2,000 actual Gaussian updates before forking branches. Registered views number 4/7 for Indoor, 10/20 for Road, 11/11 for Garden, and 8/9 for Truck. Observations without registered cameras are excluded from generation and replay. Between each time-adjacent pair of registered poses, we average the camera positions and interpolate the rotations on the unit sphere, producing 3, 9, 10 and 7 virtual views per round. Figure~\ref{fig:loop} shows this process for Indoor. The midpoint policy provides a bounded interpolation test, with no claim to active view planning.
+We train each sparse i3dgs scene to 2,000 actual Gaussian updates before forking branches. Registered views number 4/7 for Indoor, 10/20 for Road, 11/11 for Garden, and 8/9 for Truck. Observations without registered cameras are excluded from generation and replay. Between each time-adjacent pair of registered poses, we average the camera positions and interpolate the rotations on the unit sphere, producing 3, 9, 10 and 7 virtual views per round. Figure~\ref{fig:loop} shows the Indoor process.
 
-GeoQuery receives the current virtual rendering, a neighboring real image, estimated camera parameters, and a reference depth map. Reference depth is an effective optical-axis depth obtained from rendered opacity divided by accumulated inverse depth. Pixels with opacity below 0.75 carry invalid depth. Of the two neighboring training images we use the one with more depth-consistent reprojected pixels as the restoration reference. Both neighbors contribute evidence to the confidence check. The restorer's parameters remain fixed. The scene's Gaussian positions, scales, orientations, opacities and colors can change. Each round starts a fresh Gaussian optimizer with the cameras held fixed.
+GeoQuery uses the virtual rendering, estimated camera parameters, reference depth, and the neighboring photograph with more depth-consistent reprojections. We divide rendered opacity by accumulated inverse depth and mask pixels below 0.75 opacity. Both neighbors contribute to the confidence check. Each round starts a fresh Gaussian optimizer with the cameras and restorer fixed.
 
 \paragraph{Three branches with equal update counts.}
 All branches start from the same sparse checkpoint. For each 500-update round, \emph{real only} samples 500 real images. \emph{Direct} and \emph{weighted} use 350 draws from registered real images and 150 draws from restored midpoint images. Direct assigns the full synthetic image a loss coefficient of 0.30. Weighted adds a pixel confidence: depth should agree within 12\%; for compatible projections the weight decreases linearly with the larger color error over supporting neighbors, reaching zero at normalized RGB error 0.22. Geometric conflicts and unsupported occlusions receive zero weight. Pixels without a valid depth projection receive weight 0.15. The loss averages over the image, so the total synthetic gradient also falls as more pixels are rejected.
 
-Both fusion arms use the same first-round generated images. After one round each arm renders its own updated scene, recomputes reference selection and produces a fresh synthetic batch. We compare all seven saved models per scene (one starting model and three branches at two later stages). Across four scenes this yields 917 renders at 131 physical evaluation views. Generating and rerendering change the scene; scoring these models on real held-out photographs assesses whether the change helps a previously unseen camera.
+Both fusion arms share round-1 synthetic views. In round 2, each branch re-renders, selects references, and restores views using its own updated model. We score the seven checkpoints per scene against held-out photographs, yielding 917 renders at 131 cameras across four scenes.
 
 \begin{table*}[t]\centering\small
 \setlength{\tabcolsep}{7pt}
@@ -24,12 +24,12 @@ Truck & .6260 & .6241 & .6236 & +.124 & +.0003 & +.031 & +.00375 & $-$.00119\\\b
 \caption{Fixed-topology GeoQuery loop. Left: LPIPS over the 2,000-, 2,500- and 3,000-update checkpoints. Right: differences relative to the real-only branch at 3,000 updates. Across all four scenes, weighted LPIPS falls from its own start. Relative to the real-only branch, its mean improves only on Truck.}\label{tab:loop}
 \end{table*}
 \paragraph{Which comparison changes the answer?}
-Weighted fusion reduces LPIPS relative to the initial model in each scene (Tab.~\ref{tab:loop}). Continued real-image optimization also reduces LPIPS. At 3,000 updates the three mandatory scenes show a small increase in mean LPIPS compared with real-only optimization. Road benefits from weighting compared with direct fusion ($+0.041$ dB), yet both remain below the real-only PSNR. Truck's weighted branch improves all three means compared with real-only round 2. Its PSNR of 11.223 dB is still below the 11.280 dB starting point, since the real-only control declines to 11.193 dB. Reporting both comparators distinguishes an absolute gain from a smaller loss under continued training.
+Mean LPIPS falls from the start in all four scenes with weighted fusion, but exceeds the 3,000-update real-only control on the three mandatory scenes (Tab.~\ref{tab:loop}). For Road, weighting gains 0.041 dB over direct fusion, with both below real-only PSNR. On Truck, all three means improve over the control, but weighted PSNR is still below its start (11.223 vs. 11.280 dB). Figure~\ref{fig:loopend} shows both comparisons at fixed views.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{paper-assets/indoor-loop.pdf}
-\caption{Held-out Indoor endpoint (000272) after two rounds. The compared branches use 3,000 updates. The streak across the window and the blurred doorway persist after direct or weighted fusion.}\label{fig:loopend}
-\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth,height=.187\textheight,keepaspectratio]{paper-assets/round-progression.pdf}
+\caption{Held-out reconstructions after each weighted GeoQuery round. Each row uses a fixed camera. Indoor uses a shared crop. LPIPS is computed on full frames. Compare the last two columns at 3,000 updates. On the Indoor endpoint, streaking persists despite a local LPIPS gain. On the Truck midpoint, weighted fusion improves over real-image continuation while remaining worse than the sparse start. Table~\ref{tab:loop} reports the full test sets.}\label{fig:loopend}
+\end{figure*}
 \paragraph{Preserving real supervision.}
 Each generated draw in the preceding protocol replaces a real draw. We next give every branch a real observation on every update and perform a second forward/backward pass on 150 of the 500 updates. The auxiliary view may be another real photograph (\emph{Replay}) or a confidence-weighted generated image (\emph{Anchored}). The new weighted loss is normalized by the sum of active weights. A third branch (\emph{Appearance}) applies the generated gradient only to appearance parameters; the matching primary real draw can still change the geometry. All three use the same primary draw order and the same count of auxiliary renders. Generative inference remains an additional cost.
 
@@ -39,7 +39,7 @@ On Indoor, Anchored improves PSNR/SSIM/LPIPS by $+0.095/+0.00336/-0.00105$ relat
 We compare four branches with the matched primary and auxiliary budgets. \emph{Plain} uses only real-image training. \emph{Depth} adds a relative-depth constraint. \emph{Seeded} enables insertion at the start of each round. \emph{Generated} also replaces the auxiliary real draw with a GeoQuery observation. Each branch starts from the identical sparse 2,000-update checkpoint of its scene and runs two rounds of 500 updates using seeds 2001 and 2002. Within a branch, point proposals in round 2 come from its own updated model. Generated versus Seeded therefore measures the cumulative effect of replacing auxiliary observations in this evolving pipeline.
 
 \begin{figure*}[t]\centering
-\pic{figs/centers.pdf}{\textwidth}{.215\textheight}
+\pic{figs/centers.pdf}{\textwidth}{.198\textheight}
 \caption{Measured point insertion in Garden, round 1. (A) A registered training photograph (frame 00002). (B) Its aligned relative inverse-depth estimate. (C) All 4,096 new centers (orange) and 38,269 original centers, projected to the first two principal axes of the original centers. The limits crop to their 2nd--98th percentiles. The new centers draw support from all 11 registered cameras. Their distribution can be inspected in two dimensions; surface accuracy would require additional geometric references.}\label{fig:centers}
 \end{figure*}
 \begin{figure*}[t]\centering\pic{figs/geometry.pdf}{\textwidth}{.35\textheight}

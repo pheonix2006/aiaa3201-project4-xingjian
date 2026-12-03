@@ -12,12 +12,9 @@
     "paper-assets/garden-convergence.png",
     "paper-assets/density.pdf",
     "paper-assets/garden-geometry.png",
-    "paper-assets/indoor-loop.pdf",
+    "paper-assets/round-progression.pdf",
     "paper-assets/truck-fixed.pdf"
   ],
-  "pdf_sha256": "477a92d25d0cdd745602a63be6a181fee0fe6ed4971ff4511c2801074928f830",
-  "source_archive_sha256": "00105175d816da4a9ab1399ea7759a056963a365ac9c765799eedadb4f1868b7",
-  "portable_rebuild_identical_page_text": true,
-  "all_pages_visually_reviewed": true,
-  "truck_paired_csv_checked": true
+  "pdf_sha256": "ebc216e92347b569ad90f3f410bb9c2c981f6a802fa2f1d0c00c5aa218642a7e",
+  "source_archive_sha256": "c98ffc66684676af0446031f1dc3d9c5aefc31a90aa0677cdf80c04b160dfb69"
 }

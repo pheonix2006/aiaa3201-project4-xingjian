@@ -28,3 +28,5 @@ Git保存代码、文字记录和审核报告。数据、权重、编译环境�
 - [Part 3 补充实验复现](scripts/part3-peer/README.md)包含后续 HPC 监督与几何对照、多种子复核和渲染预览入口。
 
 - [Part 3 同步轨迹渲染演示](output/paper-review/peer-demo/README.md)包含三组并排成片、六条独立视频、英文报告和中文制作说明。
+
+- [Part 3 视频提交素材](output/paper-review/final-video/README.md)包含连续运镜版、四场景精选版和联合英文说明。
